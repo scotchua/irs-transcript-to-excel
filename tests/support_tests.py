@@ -49,7 +49,8 @@ def first_run_tests(check, tmp: Path) -> None:
                 ("Enter means the Exceptions folder", "", None), ("another folder is used", f"'{other}'", other),
                 ("a folder that cannot be used falls back", str(blocked), None),
                 ("a bare word falls back", "reports", None),
-                ("a person who does not exist falls back", "~nosuchuser/x", None),
+                # Windows turns ~name into C:\\Users\\name, which an administrator can create, so it is not an error there.
+                ("a person who does not exist falls back", "x" if os.name == "nt" else "~nosuchuser/x", None),
                 ("a broken path falls back", str(tmp / "a\0b"), None))):
             tool = tmp / f"Tool {n}"
             (tool / "reference").mkdir(parents=True)
