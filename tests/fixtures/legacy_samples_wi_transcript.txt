@@ -1,0 +1,146 @@
+This Product Contains Sensitive Taxpayer Data
+Wage and Income Transcript
+Request Date: 04-08-2026
+Response Date: 04-08-2026
+Tracking Number: 100000000000
+Customer File Number: 9999999999
+SSN Provided: XXX-XX-0000
+Tax Period Requested: December, 2021
+Form W-2 Wage and Tax Statement
+Employer:
+Employer Identification Number (EIN):XXXXX0031
+SAMPLE EMPLOYER INC
+Employee:
+Employee's Social Security Number:XXX-XX-0000
+Submission Type:.......................................ORIGINAL SUBMISSION
+Wages, Tips and Other Compensation:....................$52,000.00
+Federal Income Tax Withheld:...........................$5,100.00
+Social Security Wages..................................$52,000.00
+Advanced EIC Payment:..................................$0.00
+Code "W" Employer Contributions to a Health Savings Account:$750.00
+Code "Z" Income under section 409A on a nonqualified Deferred
+Compensation plan:.....................................$0.00
+Code "TP" Total Amount of Cash Tips Reported to the Employer:$1,200.00
+Third Party Sick Pay Indicator:........................Unanswered
+Retirement Plan Indicator:.............................Yes
+Statutory Employee:....................................Not Statutory Employee
+Form W-2GU Guam Wage and Tax Statement
+Employer:
+Employer Identification Number (EIN):XXXXX0032
+SAMPLE GUAM EMPLOYER
+Wages, Tips and Other Compensation:....................$8,000.00
+Federal Income Tax Withheld:...........................$400.00
+Form 1099-G Certain Government Payments
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0033
+SAMPLE STATE AGENCY
+Recipient:
+Recipient's Identification Number:XXX-XX-0000
+Account Number (Optional):
+ATAA Payments:.........................................$500.00
+Tax Withheld:..........................................$300.00
+Taxable Grants:........................................$0.00
+Unemployment Compensation:.............................$3,000.00
+Agricultural Subsidies:................................$0.00
+Prior Year Refund:.....................................$412.00
+Market gain on Commodity Credit Corporation loans repaid on or after
+January 1, 2007:.......................................$0.00
+Year of Refund:........................................2020
+1099G Offset:..........................................
+Form 1098 Mortgage Interest Statement
+Recipient/Lender:
+Recipient's Federal Identification Number (FIN):XXXXX0034
+SAMPLE MORTGAGE CO
+Payer/Borrower:
+Payer's Social Security Number:XXX-XX-0000
+Mortgage Interest Received from Payer(s)/Borrower(s):..$9,800.00
+Outstanding Mortgage Principle:........................$240,000.00
+Refund of Overpaid Interest:...........................$0.00
+Mortgage Insurance Premiums:...........................$0.00
+Points Paid on Purchase of Principal Residence:........$0.00
+Form 5498 Individual Retirement Arrangement Contribution Information
+Trustee:
+Trustee/Issuer's Federal Identification Number (FIN):XXXXX0035
+SAMPLE TRUST CO
+Participant:
+Participant's Identification Number:XXX-XX-0000
+IRA Contributions:.....................................$6,000.00
+Rollover Contributions:................................$0.00
+Roth Conversion Amount:................................$0.00
+Recharacterized Contributions:.........................$0.00
+Fair Market Value of Account:..........................$88,000.00
+Life Insurance Cost Included in Box 1:.................$0.00
+RMD For Subsequent Year:...............................RMD box not checked
+Form 1120-S U.S. Income Tax Return for an S Corporation
+Schedule K-1 1120-S Shareholder's Share of Income, Deductions, Credits, etc.
+Corporation:
+Corporation's Employer Identification Number:XXXXX0036
+SAMPLE S CORP
+Shareholder:
+Shareholder's Identifying Number:XXX-XX-0000
+Dividends:.............................................$0.00
+Interest:..............................................$15.00
+Royalties:.............................................$0.00
+Ordinary Income K - 1:.................................$22,000.00
+Real Estate:...........................................($1,500.00)
+Other Rental:..........................................$0.00
+Section 179 Expenses:..................................$0.00
+Short-Term Capital Gain:...............................$0.00
+Long-Term Capital Gain:................................$300.00
+Credits:...............................................$0.00
+Credits Code 1:
+Shareholder's Percentage Of Stock:.....................0.000000%
+Form 1099-INT Interest Income
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0037
+SAMPLE BANK
+Recipient:
+Recipient's Identification Number:XXX-XX-0000
+Interest:..............................................$140.00
+Interest Forfeiture:...................................$10.00
+Tax-Exempt Interest:...................................$60.00
+Form 1099-K Payment Card and Third Party Network Transactions
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0038
+SAMPLE PAYMENT CO
+Recipient:
+Recipient's Identification Number:XXX-XX-0000
+PSE-EPF Indicator:.....................................Check box if FILER is Payment Settlement Entity (PSE)
+Number of Payment Transactions:........................1,234
+Gross Amount of Payment Card/Third Party Transactions:.$18,500.00
+January:...............................................$1,500.00
+Form 1099-B Proceeds From Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0039
+SAMPLE BROKER
+Recipient:
+Recipient's Identification Number:XXX-XX-0000
+Gross Proceeds:........................................Net Proceeds
+Bartering:.............................................$250.00
+Proceeds:..............................................$4,000.00
+Cost or Basis:.........................................$3,000.00
+Accrued Market Discount Amount:........................$0.00
+Type of gain or loss:..................................Long-term
+Form 1099-NEC Nonemployee Compensation
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0040
+SAMPLE CLIENT LLC
+Recipient:
+Recipient's Identification Number:XXX-XX-0000
+Non-Employee Compensation:.............................$7,700.00
+Form 1099-S Proceeds From Real Estate Transactions
+Filer:
+Filer's Federal Identification Number (FIN):XXXXX0041
+SAMPLE TITLE CO
+Transferor:
+Transferor's Identification Number:XXX-XX-0000
+Date of Closing:.......................................06-30-2021
+Gross Proceeds:........................................$310,000.00
+Buyer's Part of the Real Estate Tax:...................$1,100.00
+Form RRB-1099-R Annuities or Pensions by the Railroad Retirement Board
+Payer:
+Payer's Federal Identification Number (FIN):XXXXX0042
+RAILROAD RETIREMENT BOARD
+Total Gross Paid:......................................$14,000.00
+Federal Income Tax Withheld:...........................$900.00
+This Product Contains Sensitive Taxpayer Data

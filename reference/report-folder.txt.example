@@ -1,0 +1,7 @@
+# Copy this file to report-folder.txt in this same folder, then replace the last line with the
+# full path of one shared folder. Every exception report is saved there. Reports list label
+# names only and are built to carry no client data. The folder must already exist, and everyone
+# who runs the tool must be able to save in it. On a server, use the network path, not a
+# mapped drive letter such as T:\.
+
+\\server\share\Transcript exception reports

@@ -1,0 +1,462 @@
+# Drives the Income Summary sheet.
+#
+# Each row sums one or more (form, field) pairs out of the All Fields sheet
+# using SUMIFS, so every figure on Income Summary traces to an extracted
+# transcript value. Field names must match reference/field_map.yaml exactly.
+#
+# destination: intentionally names the form or schedule and the concept, not a
+# line number. Line numbers shift between tax years and a stale one is worse
+# than none. Confirm the current year's line before transferring anything.
+#
+# memo: true means the row is a subset of another row, or a gross figure that is
+#   not itself income. Excluded from the section subtotal so nothing is double
+#   counted and no non-income figure inflates the check.
+#
+# subtotal: false suppresses the section subtotal. Only the income section adds
+#   up to anything meaningful. Summing withholding against a foreign tax credit,
+#   or an IRA balance against a mortgage balance, produces a number with no use.
+#
+# ref: capgains_st / capgains_lt / capgains_unknown pull the corresponding total from the Capital
+#   Gains sheet, because adjusted gain is computed there rather than extracted.
+
+sections:
+- name: Income reported to the IRS
+  subtotal: true
+  subtotal_label: Subtotal, income items (reasonableness check, not AGI)
+  rows:
+  - label: Wages, tips and other compensation
+    destination: Form 1040, wages
+    sources:
+    - [W-2, wages]
+  - label: Allocated tips
+    destination: Form 4137 if not reported
+    sources:
+    - [W-2, allocated_tips]
+  - label: Gambling winnings
+    destination: Schedule 1, other income
+    sources:
+    - [W-2G, gross_winnings]
+  - label: Taxable interest
+    destination: Schedule B, Part I
+    sources:
+    - [1099-INT, interest]
+    - [1099-INT, savings_bond_interest]
+    - [1099-OID, oid]
+    - [1099-OID, other_periodic_interest]
+    - [K-1, interest_income]
+  - label: Tax-exempt interest
+    destination: Form 1040, tax-exempt interest
+    memo: true
+    sources:
+    - [1099-INT, tax_exempt_interest]
+    - [1099-DIV, exempt_interest_dividends]
+    - [1099-OID, tax_exempt_oid]
+  - label: Ordinary dividends
+    destination: Schedule B, Part II
+    sources:
+    - [1099-DIV, ordinary_dividends]
+    - [K-1, ordinary_dividends]
+  - label: Qualified dividends
+    destination: Form 1040, qualified dividends
+    memo: true
+    sources:
+    - [1099-DIV, qualified_dividends]
+  - label: Pass-through qualified dividends
+    destination: Form 1040 qualified dividends
+    memo: true
+    sources:
+    - [K-1, qualified_dividends]
+  - label: Capital gain distributions
+    destination: Schedule D, capital gain distributions
+    sources:
+    - [1099-DIV, capital_gain_distributions]
+  - {label: 'Short-term capital gain/(loss), 1099-B and 1099-DA', destination: 'Form 8949 Part I, Schedule D Part I', ref: capgains_st}
+  - {label: 'Long-term capital gain/(loss), 1099-B and 1099-DA', destination: 'Form 8949 Part II, Schedule D Part II', ref: capgains_lt}
+  - {label: 'Capital gain/(loss), term not settled, 1099-B and 1099-DA', destination: 'Assign on 8949 Detail before filing', ref: capgains_unknown}
+  - label: Bartering income
+    destination: Schedule C
+    sources:
+    - [1099-B, bartering]
+  - label: Pass-through short-term capital gain
+    destination: Schedule D, Part I
+    sources:
+    - [K-1, net_short_term_gain]
+  - label: Pass-through long-term capital gain
+    destination: Schedule D, Part II
+    sources:
+    - [K-1, net_long_term_gain]
+  - label: Real estate gross proceeds
+    destination: Form 8949 unless excluded under IRC 121
+    memo: true
+    sources:
+    - [1099-S, gross_proceeds]
+  - label: Nonemployee compensation
+    destination: Schedule C
+    sources:
+    - [1099-NEC, nonemployee_compensation]
+  - label: Excess golden parachute payments
+    destination: Form 1040 as wages; 20% excise on Schedule 2
+    sources:
+    - [1099-NEC, golden_parachute]
+    - [1099-MISC, golden_parachute]
+  - label: Payment card and third party network gross
+    destination: Schedule C, reconcile to gross receipts
+    memo: true
+    sources:
+    - [1099-K, gross_amount]
+  - label: Rents
+    destination: Schedule E
+    sources:
+    - [1099-MISC, rents]
+  - label: Royalties
+    destination: Schedule E
+    sources:
+    - [1099-MISC, royalties]
+    - [K-1, royalties]
+  - label: Other income, 1099-MISC
+    destination: Schedule 1, other income
+    sources:
+    - [1099-MISC, other_income]
+  - label: Nonqualified deferred compensation and 409A income
+    destination: Schedule 1 other income; 409A additional tax on Schedule 2
+    sources:
+    - [1099-MISC, nonqualified_deferred_comp]
+    - [1099-MISC, section_409a_income]
+  - label: Medical and health care payments
+    destination: Schedule C
+    sources:
+    - [1099-MISC, medical_payments]
+  - label: Attorney gross proceeds
+    destination: Schedule C
+    sources:
+    - [1099-MISC, attorney_proceeds]
+  - label: Fishing boat proceeds
+    destination: Schedule C
+    sources:
+    - [1099-MISC, fishing_boat_proceeds]
+  - label: Crop insurance proceeds
+    destination: Schedule F
+    sources:
+    - [1099-MISC, crop_insurance]
+  - label: Substitute payments in lieu of dividends
+    destination: Schedule 1, other income
+    sources:
+    - [1099-MISC, substitute_payments]
+  - label: Retirement gross distributions
+    destination: Form 1040, pensions and IRA distributions
+    memo: true
+    sources:
+    - [1099-R, gross_distribution]
+  - label: Retirement taxable amount
+    destination: Form 1040, taxable pensions and IRA
+    sources:
+    - [1099-R, taxable_amount]
+  - label: Railroad retirement annuity gross
+    destination: Form 1040 pensions; taxable part by Simplified Method
+    memo: true
+    sources:
+    - [RRB-1099-R, gross_distribution]
+  - label: Social Security and railroad equivalent net benefits
+    destination: Form 1040, Social Security benefits
+    sources:
+    - [SSA-1099, net_benefits]
+    - [RRB-1099, net_sseb]
+  - label: Unemployment compensation
+    destination: Schedule 1, unemployment
+    sources:
+    - [1099-G, unemployment]
+  - label: Reemployment trade adjustment assistance (RTAA)
+    destination: Schedule 1 other income
+    sources:
+    - [1099-G, rtaa_payments]
+  - label: State and local tax refunds
+    destination: Schedule 1, taxable refunds if prior year itemized
+    sources:
+    - [1099-G, state_tax_refund]
+  - label: Taxable grants and agriculture payments
+    destination: Schedule 1 or Schedule F
+    sources:
+    - [1099-G, taxable_grants]
+    - [1099-G, agriculture_payments]
+  - label: Cancellation of debt
+    destination: Schedule 1 unless excluded, see Form 982
+    sources:
+    - [1099-C, debt_discharged]
+  - label: Patronage dividends
+    destination: Schedule F or Schedule C
+    sources:
+    - [1099-PATR, patronage_dividends]
+    - [1099-PATR, nonpatronage_distributions]
+  - label: Pass-through ordinary business income
+    destination: Schedule E, Part II
+    sources:
+    - [K-1, ordinary_business_income]
+  - label: Pass-through rental real estate income
+    destination: Schedule E, Part II
+    sources:
+    - [K-1, net_rental_real_estate]
+    - [K-1, other_net_rental]
+  - label: Guaranteed payments
+    destination: Schedule E, Part II
+    sources:
+    - [K-1, guaranteed_payments]
+  - label: Pass-through other portfolio income
+    destination: Schedule E or Schedule 1, per K-1 code
+    sources:
+    - [K-1, other_portfolio_income]
+  - label: Foreign source income, 1042-S
+    destination: Depends on income code, review
+    sources:
+    - [1042-S, gross_income]
+  - label: HSA and MSA gross distributions
+    destination: Form 8889 or Form 8853
+    sources:
+    - [1099-SA, gross_distribution]
+  - label: Education program distributions
+    destination: Taxable only to the extent of earnings, review
+    memo: true
+    sources:
+    - [1099-Q, gross_distribution]
+  - label: Long-term care and accelerated death benefits
+    destination: Form 8853, taxable only above the per diem limit
+    memo: true
+    sources:
+    - [1099-LTC, gross_ltc_benefits]
+    - [1099-LTC, accelerated_death_benefits]
+  - label: ABLE account distributions
+    destination: Taxable only to the extent of earnings, review
+    memo: true
+    sources:
+    - [1099-QA, gross_distribution]
+  - label: Life settlement payments
+    destination: Review gain against basis, see 1099-SB
+    memo: true
+    sources:
+    - [1099-LS, amount_paid]
+  - label: Cash from change in corporate control
+    destination: Form 8949, review gain
+    memo: true
+    sources:
+    - [1099-CAP, aggregate_amount]
+  - label: Group-term life over $50,000, W-2 code C
+    destination: Already in W-2 wages, informational
+    memo: true
+    sources:
+    - [W-2, box12_C]
+- name: Withholding and credits
+  subtotal: false
+  rows:
+  - label: Federal income tax withheld, all forms
+    destination: Form 1040, federal income tax withheld
+    sources:
+    - [__ANY__, fed_withheld]
+  - label: Social Security tax withheld
+    destination: Form 1040, excess SS tax if multiple employers
+    memo: true
+    sources:
+    - [W-2, ss_withheld]
+  - label: Medicare tax withheld
+    destination: Form 8959 if wages exceed threshold
+    memo: true
+    sources:
+    - [W-2, medicare_withheld]
+  - label: State income tax withheld, all forms
+    destination: Schedule A. IRS transcripts do not show state withholding; take it from the source documents
+    memo: true
+    sources:
+    - [__ANY__, state_withheld]
+  - label: Foreign tax paid
+    destination: Form 1116 or Schedule 3 credit
+    sources:
+    - [1099-INT, foreign_tax_paid]
+    - [1099-DIV, foreign_tax_paid]
+  - label: Health coverage tax credit advance payments
+    destination: Form 8885
+    memo: true
+    sources:
+    - [1099-H, hctc_payments]
+  - label: Uncollected SS and Medicare on tips or group-term life, W-2 codes A, B, M, N
+    destination: Schedule 2, additional tax
+    memo: true
+    sources:
+    - [W-2, box12_A]
+    - [W-2, box12_B]
+    - [W-2, box12_M]
+    - [W-2, box12_N]
+- name: Deduction and credit support
+  subtotal: false
+  rows:
+  - label: Mortgage interest received
+    destination: Schedule A, home mortgage interest
+    sources:
+    - [1098, mortgage_interest]
+  - label: Points paid
+    destination: Schedule A, points
+    sources:
+    - [1098, points_paid]
+  - label: Mortgage insurance premiums
+    destination: Schedule A if the provision is in effect for the year
+    sources:
+    - [1098, mortgage_insurance_premiums]
+  - label: Real estate taxes
+    destination: Schedule A, state and local taxes
+    sources:
+    - [1098, real_estate_taxes]
+  - label: Student loan interest
+    destination: Schedule 1, student loan interest deduction
+    sources:
+    - [1098-E, student_loan_interest]
+  - label: Qualified tuition payments received
+    destination: Form 8863 or Form 8917
+    sources:
+    - [1098-T, payments_received]
+  - label: Scholarships or grants
+    destination: Reduces qualified expenses, may be taxable income
+    sources:
+    - [1098-T, scholarships_or_grants]
+  - label: Section 199A dividends
+    destination: Form 8995 or 8995-A
+    sources:
+    - [1099-DIV, section_199a_dividends]
+  - label: Section 179 deduction, pass-through
+    destination: Form 4562
+    sources:
+    - [K-1, section_179]
+  - label: Early withdrawal penalty
+    destination: Schedule 1, penalty on early withdrawal of savings
+    sources:
+    - [1099-INT, early_withdrawal_penalty]
+    - [1099-OID, early_withdrawal_penalty]
+  - label: Donated vehicle gross proceeds
+    destination: Schedule A, charitable, generally limited to gross proceeds
+    sources:
+    - [1098-C, gross_proceeds]
+  - label: Fines and restitution paid to a government
+    destination: Generally not deductible; restitution may be, review
+    sources:
+    - [1098-F, amount_paid]
+  - label: Employer HSA contributions, W-2 code W
+    destination: Form 8889
+    sources:
+    - [W-2, box12_W]
+  - label: Qualified cash tips, W-2 code TP
+    destination: Schedule 1-A tips deduction, confirm eligibility
+    sources:
+    - [W-2, box12_TP]
+  - label: Qualified overtime compensation, W-2 code TT
+    destination: Schedule 1-A overtime deduction, confirm eligibility
+    sources:
+    - [W-2, box12_TT]
+  - label: Tax credit bond credits
+    destination: Form 8912
+    sources:
+    - [1097-BTC, total_credit]
+  - label: Pass-through credits
+    destination: Form 3800 or specific credit form, per K-1 code
+    sources:
+    - [K-1, credits_amount]
+  - label: Patronage credits passed through
+    destination: Form 3800
+    sources:
+    - [1099-PATR, investment_credit]
+    - [1099-PATR, work_opportunity_credit]
+    - [1099-PATR, other_credits_deductions]
+- name: Informational, no direct income line
+  subtotal: false
+  rows:
+  - label: IRA contributions
+    destination: Form 8606 or Schedule 1 deduction, verify against taxpayer records
+    sources:
+    - [5498, ira_contributions]
+    - [5498, sep_contributions]
+    - [5498, simple_contributions]
+    - [5498, roth_contributions]
+  - label: Rollover and conversion amounts
+    destination: Cross-check against 1099-R distributions
+    sources:
+    - [5498, rollover_contributions]
+    - [5498, roth_conversion]
+  - label: IRA fair market value
+    destination: RMD and Form 8606 basis support
+    sources:
+    - [5498, fair_market_value]
+  - label: Required minimum distribution amount
+    destination: Compare to 1099-R gross distributions, Form 5329 if short
+    sources:
+    - [5498, rmd_amount]
+  - label: HSA and MSA contributions
+    destination: Form 8889 or Form 8853
+    sources:
+    - [5498-SA, contributions]
+    - [5498-SA, total_contributions]
+  - label: Nondividend distributions
+    destination: Reduces basis, gain once basis is exhausted
+    sources:
+    - [1099-DIV, nondividend_distributions]
+  - label: Deferred compensation, W-2
+    destination: Contribution limit testing
+    sources:
+    - [W-2, deferred_comp]
+  - label: Dependent care benefits
+    destination: Form 2441
+    sources:
+    - [W-2, dependent_care]
+  - label: Outstanding mortgage principal
+    destination: Mortgage interest limitation testing
+    sources:
+    - [1098, outstanding_principal]
+  - label: Section 1256 aggregate profit or loss
+    destination: Form 6781, not Form 8949
+    sources:
+    - [1099-B, aggregate_profit]
+  - label: Coverdell ESA and ABLE contributions
+    destination: Contribution limit testing
+    sources:
+    - [5498-ESA, esa_contributions]
+    - [5498-QA, able_contributions]
+  - label: Life insurance contract surrender amount
+    destination: Compare to 1099-R; investment in contract is basis
+    sources:
+    - [1099-SB, surrender_amount]
+  - label: Longevity annuity premiums
+    destination: RMD exclusion tracking
+    sources:
+    - [1098-Q, premiums_paid]
+  - label: W-2 box 12 retirement deferrals, codes D, E, F, G, H, S
+    destination: Contribution limit testing
+    sources:
+    - [W-2, box12_D]
+    - [W-2, box12_E]
+    - [W-2, box12_F]
+    - [W-2, box12_G]
+    - [W-2, box12_H]
+    - [W-2, box12_S]
+  - label: W-2 box 12 Roth deferrals, codes AA, BB, EE
+    destination: Contribution limit testing; Roth basis tracking
+    sources:
+    - [W-2, box12_AA]
+    - [W-2, box12_BB]
+    - [W-2, box12_EE]
+  - label: Employer health coverage cost, W-2 code DD
+    destination: Informational only, not taxable
+    sources:
+    - [W-2, box12_DD]
+  - label: Employer contributions to a Trump account, W-2 code TA
+    destination: Informational
+    sources:
+    - [W-2, box12_TA]
+  - label: Payment card and network gross by month
+    destination: Ties to 1099-K box 1a; informational
+    sources:
+    - [1099-K, month_jan]
+    - [1099-K, month_feb]
+    - [1099-K, month_mar]
+    - [1099-K, month_apr]
+    - [1099-K, month_may]
+    - [1099-K, month_jun]
+    - [1099-K, month_jul]
+    - [1099-K, month_aug]
+    - [1099-K, month_sep]
+    - [1099-K, month_oct]
+    - [1099-K, month_nov]
+    - [1099-K, month_dec]

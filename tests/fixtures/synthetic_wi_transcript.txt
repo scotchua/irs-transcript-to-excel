@@ -1,0 +1,212 @@
+This Product Contains Sensitive Taxpayer Data
+
+Wage and Income Transcript
+Request Date: 06-15-2026
+Response Date: 06-15-2026
+Tracking Number: 100000000000
+SSN Provided: XXX-XX-0000
+Tax Period Requested: December, 2024
+
+Form W-2 Wage and Tax Statement
+Employer:
+ Employer Identification Number (EIN):00-0000001
+ SAMPLE EMPLOYER LLC
+ 100 MAIN ST
+Employee:
+ Employee's Social Security Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Wages, Tips and Other Compensation:$85,000.00
+ Federal Income Tax Withheld:$9,200.00
+ Social Security Wages:$85,000.00
+
+Form 1099-B Proceeds From Broker and Barter Exchange Transactions
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000002
+ SAMPLE BROKERAGE ONE
+ 200 MARKET ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Property Description:100.000 SH ALPHA CORP
+ CUSIP Number:000000001
+ Applicable Check Box of Form 8949:A
+ Date Sold or Disposed:03-14-2024
+ Date Acquired:01-10-2024
+ Proceeds:$12,500.00
+ Cost or Other Basis:$10,000.00
+ Accrued Market Discount:$0.00
+ Wash Sale Loss Disallowed:$0.00
+ Type of Gain or Loss:Short-term
+ Noncovered Security:
+ Basis Reported to IRS:Yes
+ Federal Income Tax Withheld:$0.00
+
+Form 1099-B Proceeds From Broker and Barter Exchange Transactions
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000002
+ SAMPLE BROKERAGE ONE
+ 200 MARKET ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Property Description:50.000 SH BETA INC
+ CUSIP Number:000000002
+ Applicable Check Box of Form 8949:A
+ Date Sold or Disposed:07-02-2024
+ Date Acquired:05-01-2024
+ Proceeds:$4,000.00
+ Cost or Other Basis:$5,500.00
+ Accrued Market Discount:$0.00
+ Wash Sale Loss Disallowed:$300.00
+ Type of Gain or Loss:Short-term
+ Noncovered Security:
+ Basis Reported to IRS:Yes
+ Federal Income Tax Withheld:$0.00
+
+Form 1099-B Proceeds From Broker and Barter Exchange Transactions
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000002
+ SAMPLE BROKERAGE ONE
+ 200 MARKET ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Property Description:300.000 SH GAMMA ETF
+ CUSIP Number:000000003
+ Applicable Check Box of Form 8949:D
+ Date Sold or Disposed:11-20-2024
+ Date Acquired:02-15-2019
+ Proceeds:$41,250.00
+ Cost or Other Basis:$28,000.00
+ Accrued Market Discount:$0.00
+ Wash Sale Loss Disallowed:$0.00
+ Type of Gain or Loss:Long-term
+ Noncovered Security:
+ Basis Reported to IRS:Yes
+ Federal Income Tax Withheld:$0.00
+
+Form 1099-B Proceeds From Broker and Barter Exchange Transactions
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000003
+ SAMPLE BROKERAGE TWO
+ 300 WALL ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Property Description:UNKNOWN SECURITY
+ CUSIP Number:
+ Applicable Check Box of Form 8949:
+ Date Sold or Disposed:09-30-2024
+ Date Acquired:Various
+ Proceeds:
+ $7,800.00
+ Cost or Other Basis:
+ Accrued Market Discount:$0.00
+ Wash Sale Loss Disallowed:$0.00
+ Type of Gain or Loss:
+ Noncovered Security:Yes
+ Basis Reported to IRS:
+ Federal Income Tax Withheld:$156.00
+
+Form 1099-INT Interest Income
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000004
+ SAMPLE BANK NA
+ 400 BANK RD
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Interest:$1,240.00
+ Federal Income Tax Withheld:$0.00
+
+This Product Contains Sensitive Taxpayer Data
+
+Form 1099-DIV Dividends and Distributions
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000002
+ SAMPLE BROKERAGE ONE
+ 200 MARKET ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Ordinary Dividends:$3,410.00
+ Qualified Dividends:$2,900.00
+ Total Capital Gain Distributions:$1,150.00
+ Nondividend Distributions:$0.00
+ Federal Income Tax Withheld:$0.00
+ Section 199A Dividends:$120.00
+ Foreign Tax Paid:$85.00
+ Exempt Interest Dividends:$0.00
+
+Form 1099-NEC Nonemployee Compensation
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000005
+ SAMPLE CONSULTING CLIENT INC
+ 500 OFFICE PKWY
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Submission Type:Original
+ Nonemployee Compensation:$24,000.00
+ Federal Income Tax Withheld:$0.00
+
+Form 1099-R Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000006
+ SAMPLE RETIREMENT CUSTODIAN
+ 600 TRUST WAY
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Gross Distribution:$18,000.00
+ Taxable Amount:$18,000.00
+ Taxable Amount Not Determined:
+ Total Distribution Indicator:
+ Federal Income Tax Withheld:$1,800.00
+ Distribution Code(s):1
+ IRA/SEP/SIMPLE Indicator:Yes
+
+Form 1099-G Certain Government Payments
+Payer:
+ Payer's Federal Identification Number (FIN):00-0000007
+ SAMPLE STATE AGENCY
+ 700 CAPITOL ST
+Recipient:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Unemployment Compensation:$4,200.00
+ State or Local Income Tax Refunds, Credits or Offsets:$310.00
+ Federal Income Tax Withheld:$0.00
+
+Form 1098 Mortgage Interest Statement
+Lender:
+ Payer's Federal Identification Number (FIN):00-0000008
+ SAMPLE MORTGAGE SERVICER
+ 800 LOAN AVE
+Borrower:
+ Borrower's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ Mortgage Interest Received from Payer(s)/Borrower(s):$14,780.00
+ Outstanding Mortgage Principal:$412,000.00
+ Points Paid on Purchase of Principal Residence:$0.00
+ Mortgage Insurance Premiums:$0.00
+ Real Estate Taxes:$3,940.00
+ Mortgage Origination Date:06-15-2021
+
+Form 5498 IRA Contribution Information
+Trustee's or Issuer's Name:
+ Payer's Federal Identification Number (FIN):00-0000006
+ SAMPLE RETIREMENT CUSTODIAN
+ 600 TRUST WAY
+Participant:
+ Recipient's Identification Number:XXX-XX-0000
+ SAMPLE TAXPAYER
+ IRA Contributions:$7,000.00
+ Rollover Contributions:$0.00
+ Fair Market Value of Account:$196,400.00
+ RMD Amount:$0.00

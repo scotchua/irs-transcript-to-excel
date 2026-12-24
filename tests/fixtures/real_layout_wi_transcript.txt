@@ -1,0 +1,294 @@
+This Product Contains Sensitive Taxpayer Data
+Wage and Income Transcript
+Request Date: 07-31-2026
+Response Date: 07-31-2026
+Tracking Number: 100000000000
+TIN Provided:
+Tax Period Requested: 12-31-2025
+Form 5498 Individual Retirement Arrangement Contribution Information
+Trustee:
+Trustee's Federal Identification Number (FIN): 00-0000000
+SAMPLE ANNUITY CO
+OPERATIONS BRANCH
+PO BOX 1
+SAMPLE CITY, ST 99999
+Participant:
+Participant's Identification Number:
+SAMPLE TAXPAYER
+100 EXAMPLE ST
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED
+Fair Market Value of Account: $241,666.67
+SEP Code: Not Checked
+IRA Code: Checked
+Simple Code: Not Checked
+Roth IRA Code: Not Checked
+RMD for Subsequent Year: RMD box not checked
+RMD Date: 00-00-0000
+Year:
+Postponed Contribution Code:
+Repayments Code:
+Fair Market Value of certain specified assets:
+Form 1099-S
+Filer:
+Filer's Federal Identification Number (FIN): 00-0000000
+SAMPLE TITLE COMPANY LLC
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Transferor:
+Transferor's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED -0036026
+Date of closing: 11-14-2025
+Gross Proceeds: $2,055,011.00
+Transfer Indicator: Property or Services Not
+Received
+Address or legal description: 100 EXAMPLE ST, ANYTOWN,
+WA 99999
+Foreign Indicator: Transferor in US
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE BROKERAGE
+SECURITIES INC.
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 01-08-2025
+CUSIP Number: 000000000
+Proceeds reported to IRS: Nothing checked
+Proceeds: $3,749.73
+Cost or Basis: $3,174.33
+Description: VNGRD HIGH DIV YLD ETF
+Second Notice Indicator: No second notice
+Date acquired: 00-00-0000
+Noncovered Security Indicator: Nothing checked
+Type of gain or loss: Long-term
+Applicable Check Box on Form 8949: Long term transaction for which
+the cost or other basis is
+being reported to the IRS
+Loss is/is not allowed based on amount in 1f:
+FATCA Filing Requirement: Box not checked no Filing
+Requirement
+Gross proceeds reported in 1f is an aggregate amount for: Box not checked
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE BROKERAGE
+SECURITIES INC.
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 01-08-2025
+CUSIP Number: 000000000
+Proceeds reported to IRS: Nothing checked
+Proceeds: $4,941.63
+Cost or Basis: $4,730.65
+Description: ISHS CORE MSCI EAFE ETF
+Second Notice Indicator: No second notice
+Date acquired: 00-00-0000
+Noncovered Security Indicator: Nothing checked
+Type of gain or loss: Long-term
+Applicable Check Box on Form 8949: Long term transaction for which
+the cost or other basis is
+being reported to the IRS
+Loss is/is not allowed based on amount in 1f:
+FATCA Filing Requirement: Box not checked no Filing
+Requirement
+Gross proceeds reported in 1f is an aggregate amount for: Box not checked
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE BROKERAGE
+SECURITIES INC.
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 06-18-2025
+CUSIP Number: 000000000
+Proceeds reported to IRS: Nothing checked
+Proceeds: $11,835.47
+Cost or Basis: $12,047.82
+Description: COLUMBIA STR MUN INC I
+Second Notice Indicator: No second notice
+Date acquired: 00-00-0000
+Noncovered Security Indicator: Nothing checked
+Type of gain or loss: Long-term
+Applicable Check Box on Form 8949: Long term transaction for which
+the cost or other basis is
+being reported to the IRS
+Loss is/is not allowed based on amount in 1f:
+FATCA Filing Requirement: Box not checked no Filing
+Requirement
+Gross proceeds reported in 1f is an aggregate amount for: Box not checked
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE BROKERAGE
+SECURITIES INC.
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 01-08-2025
+CUSIP Number: 000000000
+Proceeds reported to IRS: Nothing checked
+Proceeds: $165.81
+Cost or Basis: $158.96
+Description: VNGRD HIGH DIV YLD ETF
+Second Notice Indicator: No second notice
+Date acquired: 00-00-0000
+Noncovered Security Indicator: Nothing checked
+Type of gain or loss: Short-term
+Applicable Check Box on Form 8949: Short term transaction for
+which the cost or other basis
+is being reported to the IRS
+Loss is/is not allowed based on amount in 1f:
+FATCA Filing Requirement: Box not checked no Filing
+Requirement
+Gross proceeds reported in 1f is an aggregate amount for: Box not checked
+Form 1099-DIV
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE BROKERAGE
+SECURITIES INC.
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED
+Non-Dividend Distribution: $16.48
+Ordinary Dividend: $221.98
+Qualified Dividends: $60.32
+Second Notice Indicator: No second notice
+FATCA Filing Requirement: Box not checked no Filing
+Requirement
+Exempt Interest Dividends: $661.75
+Specified Private Activity Bond Interest Dividend: $145.26
+Form 1099-INT
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE FEDERAL AGENCY -
+REVENUE DIVISION
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+100 EXAMPLE ST
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED $95.94
+Second Notice Indicator: No second notice
+Foreign Country or US Possession:
+CUSIP Number: 000000000 Filing Requirement: Box not checked no Filing
+Requirement
+Form 1099-INT
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE TREASURY BUREAU
+OPERATIONS BRANCH
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED
+Savings Bonds: $1,307.02
+Second Notice Indicator: No second notice
+Foreign Country or US Possession:
+CUSIP Number: 000000000 Filing Requirement: Box not checked no Filing
+Requirement
+Form 1099-R Distributions from Pensions, Annuities, Retire or Profit
+Sharing Plans, IRAs, Insurance Contracts, etc.
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE RETIREMENT CO
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+100 EXAMPLE ST
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED
+Distribution Code Value: Normal distribution
+Distribution Code: 7
+Distribution Code Value: Not significant
+Distribution Code:
+Tax Amount Undetermined Code: Not checked
+Total Distribution Code: Not checked
+First Year Roth Contribution: 0000
+SEP Indicator: IRA/SEP/SIMP box not checked
+FATCA Indicator: Not FATCA
+Date of Payment for Reportable Death Benefits under Section 6050Y: 00-00-0000
+Tax Withheld: $3,337.36
+Gross Distribution: $56,197.44
+Taxable Amount: $56,197.44
+Form 1099-R Distributions from Pensions, Annuities, Retire or Profit
+Sharing Plans, IRAs, Insurance Contracts, etc.
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000000
+SAMPLE TRUST COMPANY
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+200 EXAMPLE AVE APT 1
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number (Optional): ACCT-REDACTED
+Distribution Code Value: Roth IRA distribution,
+exception applies because
+participant has reached 59 •,
+died or is disabled, but it is
+unknown if the 5-year period
+has been met
+Distribution Code: T
+Distribution Code Value: Not significant
+Distribution Code:
+Tax Amount Undetermined Code: Tax amount not determined
+Total Distribution Code: Not checked
+First Year Roth Contribution: 0000
+SEP Indicator: IRA/SEP/SIMP box not checked
+FATCA Indicator: Not FATCA
+Date of Payment for Reportable Death Benefits under Section 6050Y: 00-00-0000
+Gross Distribution: $34,261.00
+This Product Contains Sensitive Taxpayer Data
+This Product Contains Sensitive Taxpayer Data

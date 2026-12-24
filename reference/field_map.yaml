@@ -1,0 +1,636 @@
+# Field aliases for IRS Wage & Income (TDS) transcript parsing.
+#
+# Structure:
+#   common:            labels appearing on every form block
+#   forms.<DESIG>:     one entry per information return type
+#     title:           display name, used as the worksheet title
+#     money/date/text: the section name IS the value type, driving normalization
+#     key:             normalized field name, referenced by income_rollup.yaml
+#     value:           label text as printed on the transcript, priority order
+#
+# Matching is case-insensitive and ignores punctuation and whitespace.
+# Use fed_withheld and state_withheld on every form. The withholding roll-up
+# depends on those exact names.
+#
+# Verified against two real Wage & Income transcript layouts (tax year 2025), plus
+# label names from a third layout that labels each party block (Name:, TIN:).
+# The 1099-DA entry is newer and partly inferred from label names alone.
+# Run `run_transcript.py --dump-labels` on a new file and reconcile anything the
+# Unmapped Fields sheet reports before relying on a total.
+
+common:
+  text:
+    payer_name: [Payer, Payer's Name, Employer, Lender, Filer, Trustee's or Issuer's Name]
+    payer_tin: [Payer's Federal Identification Number (FIN), Payer's Federal Identification Number, Trustee's Federal Identification Number (FIN), Trustee's Federal Identification Number, Filer's Federal
+        Identification Number (FIN), Filer's Federal Identification Number, Lender's Federal Identification Number (FIN), Employer Identification Number (EIN), PAYER'S TIN, Trustee/Issuer's Federal Identification
+        Number (FIN), Issuer's/Provider's Federal ID No., Creditor's Federal Identification Number (FIN), Donee's Federal Identification Number (FIN), Corporation's Employer Identification Number, Corporation's
+        Federal Identification Number (FIN), Partnership's Employer Identification Number, Partnership's Federal Identification Number (FIN), Estate's or Trust's Employer Identification Number, Broker's
+        Federal Identification Number (FIN), Insurer's Federal Identification Number (FIN)]
+    recipient_tin: [Recipient's Identification Number, Participant's Identification Number, Transferor's Identification Number, Employee's Social Security Number, Borrower's Identification Number, Student's
+        Identification Number, Employee's Identification Number, Debtor's Identification Number, Donor's Identification Number, Insured's Identification Number, Insured's TIN, Beneficiary's Identification
+        Number, Shareholder's Identifying Number, Partner's Identifying Number, Beneficiary's Identifying Number, Customer's Identification Number]
+    submission_type: [Submission Type]
+    account_number: [Account Number, Account Number (Optional)]
+forms:
+  W-2:
+    title: Wage and Tax Statement
+    money:
+      wages: ['Wages, Tips and Other Compensation', 'Wages, Tips, and Other Compensation']
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      ss_wages: [Social Security Wages]
+      ss_withheld: [Social Security Tax Withheld]
+      medicare_wages: [Medicare Wages and Tips]
+      medicare_withheld: [Medicare Tax Withheld]
+      ss_tips: [Social Security Tips]
+      allocated_tips: [Allocated Tips]
+      dependent_care: [Dependent Care Benefits]
+      deferred_comp: [Deferred Compensation, Deferred Compensation Contribution Total]
+      nonqualified_plans: [Nonqualified Plans]
+      state_withheld: [State Income Tax Withheld, State Tax Withheld]
+      local_withheld: [Local Income Tax Withheld]
+      advance_eic: [Advanced EIC Payment, Advance EIC Payment]
+    text:
+      retirement_plan: [Retirement Plan Indicator, Retirement Plan]
+      statutory_employee: [Statutory Employee Indicator, Statutory Employee]
+      third_party_sick_pay: [Third Party Sick Pay Indicator, Third Party Sick Pay]
+      submission_type: [W2 Submission Type]
+      ssn_validation: [W2 WHC SSN Validation Code]
+      box14_other: [Box 14 Other, Box 14a Other, Other]
+      tipped_occupation_code: [Treasury Tipped Occupation Code(s), Treasury Tipped Occupation Code]
+  W-2G:
+    title: Certain Gambling Winnings
+    money:
+      gross_winnings: [Gross Winnings, Gambling Winnings, Reportable Winnings]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      state_withheld: [State Income Tax Withheld, State Tax Withheld]
+      local_withheld: [Local Income Tax Withheld]
+      identical_wager_winnings: [Winnings from Identical Wagers]
+    date:
+      date_won: [Date Won]
+    text:
+      wager_type: [Type of Wager]
+      race: [Race]
+      cashier: [Cashier]
+      window: [Window]
+  1099-INT:
+    title: Interest Income
+    money:
+      interest: [Interest, Interest Income]
+      early_withdrawal_penalty: [Early Withdrawal Penalty, Interest Forfeiture]
+      savings_bond_interest: [Savings Bonds, Interest on U.S. Savings Bonds and Treasury Obligations, US Savings Bonds Interest]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      investment_expenses: [Investment Expenses]
+      foreign_tax_paid: [Foreign Tax Paid]
+      tax_exempt_interest: [Tax-Exempt Interest, Tax Exempt Interest]
+      private_activity_interest: [Specified Private Activity Bond Interest]
+      market_discount: [Market Discount]
+      bond_premium: [Bond Premium]
+      bond_premium_treasury: [Bond Premium on Treasury Obligations]
+      bond_premium_tax_exempt: [Bond Premium on Tax Exempt Bond]
+      state_withheld: [State Tax Withheld]
+    text:
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+      foreign_country: [Foreign Country or US Territory, Foreign Country or US Possession]
+      cusip: [Bond CUSIP Number, CUSIP Number]
+  1099-DIV:
+    title: Dividends and Distributions
+    money:
+      ordinary_dividends: [Ordinary Dividend, Ordinary Dividends, Total Ordinary Dividends]
+      qualified_dividends: [Qualified Dividends]
+      capital_gain_distributions: [Capital Gains, Total Capital Gain Distributions, Capital Gain Distributions, Total Capital Gain Distribution]
+      unrecaptured_1250: [Unrecaptured Section 1250 Gain, Unrecap. Sec 1250 Gain, Unrecaptured Sec 1250 Gain]
+      section_1202_gain: [Section 1202 Gain]
+      collectibles_gain: [Collectibles (28%) Gain, Collectibles 28% Gain, Collectible (28%) Gain, Collectibles Gain]
+      nondividend_distributions: [Non-Dividend Distribution, Nondividend Distributions]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      section_199a_dividends: [Section 199A Dividends]
+      investment_expenses: [Investment Expenses]
+      foreign_tax_paid: [Foreign Tax Paid]
+      cash_liquidation: [Cash Liquidation Distributions]
+      noncash_liquidation: [Noncash Liquidation Distributions]
+      exempt_interest_dividends: [Exempt Interest Dividends]
+      private_activity_dividends: [Specified Private Activity Bond Interest Dividend, Specified Private Activity Bond Interest Dividends, Specified Private Activity Dividends]
+      state_withheld: [State Tax Withheld]
+      section_897_dividends: [Section 897 Ordinary Dividends, Section 897 Ordinary Dividens]
+      section_897_gain: [Section 897 Capital Gain]
+    text:
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+  1099-MISC:
+    title: Miscellaneous Information
+    money:
+      rents: [Rents]
+      royalties: [Royalties]
+      other_income: [Other Income]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      fishing_boat_proceeds: [Fishing Boat Proceeds]
+      medical_payments: [Medical and Health Care Payments, Medical Payments]
+      substitute_payments: [Substitute Payments in Lieu of Dividends or Interest, Substitute Payments]
+      crop_insurance: [Crop Insurance Proceeds]
+      attorney_proceeds: [Gross Proceeds Paid to an Attorney]
+      section_409a_deferrals: [Section 409A Deferrals]
+      section_409a_income: [Section 409A Income]
+      golden_parachute: [Excess Golden Parachute Payments]
+      nonqualified_deferred_comp: [Nonqualified Deferred Compensation]
+      state_withheld: [State Tax Withheld]
+      fish_purchased: [Fish Purchased for Resale]
+    text:
+      direct_sales_indicator: [Direct Sales Indicator]
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+  1099-NEC:
+    title: Nonemployee Compensation
+    money:
+      nonemployee_compensation: [Nonemployee, Nonemployee Compensation, Nonemployee Compensation Amount, Non-Employee Compensation]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      state_withheld: [State Tax Withheld]
+      golden_parachute: [Excess Golden Parachute Payments]
+    text:
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+      direct_sales_indicator: ['Direct Sales of $5,000 or More', Direct Sales Indicator]
+  1099-R:
+    title: Retirement Distributions
+    money:
+      gross_distribution: [Gross Distribution]
+      taxable_amount: [Taxable Amount]
+      capital_gain: [Capital Gain]
+      fed_withheld: [Tax Withheld, Federal Income Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      employee_contributions: [Employee Contributions or Insurance Premiums, Employee Contributions]
+      net_unrealized_appreciation: [Net Unrealized Appreciation in Employer's Securities, Net Unrealized Appreciation]
+      amount_allocable_irr: [Amount Allocable to IRR Within 5 Years]
+      state_withheld: [State Tax Withheld]
+      local_withheld: [Local Tax Withheld]
+    text:
+      distribution_codes: [Distribution Code(s), Distribution Code, Distribution Codes]
+      distribution_code_meaning: [Distribution Code Value]
+      taxable_not_determined: [Tax Amount Undetermined Code, Taxable Amount Not Determined, Taxable Amount Not Determined/Total Distribution]
+      total_distribution: [Total Distribution Code, Total Distribution Indicator, Total Distribution]
+      ira_sep_simple: [SEP Indicator, IRA/SEP/SIMPLE Indicator, IRA/SEP/SIMP Indicator, IRA SEP SIMPLE, IRA/SEP/SIMPLE]
+      first_year_roth: [First Year Roth Contribution, First Year of Designated Roth Contributions, 1st Year of Desg. Roth Contrib., First Year of Designated Roth Contribution]
+      fatca: [FATCA Indicator, FATCA Filing Requirement]
+      death_benefit_date: [Date of Payment for Reportable Death Benefits under Section 6050Y]
+      trump_account: [Trump Account, Trump Account Indicator]
+      earnings_excess: [Earnings on Excess Contributions]
+    date:
+      payment_date: [Date of Payment]
+  1099-G:
+    title: Government Payments
+    money:
+      unemployment: [Unemployment Compensation]
+      state_tax_refund: ['State or Local Income Tax Refunds, Credits or Offsets', State Income Tax Refund, Prior Year Refund]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      taxable_grants: [Taxable Grants]
+      agriculture_payments: [Agriculture Payments, Agricultural Subsidies]
+      market_gain: [Market Gain, 'Market Gain on Commodity Credit Corporation Loans Repaid on or After January 1, 2007']
+      state_withheld: [State Tax Withheld]
+      rtaa_payments: [RTAA Payments, ATAA Payments, ATAA/RTAA Payments]
+    text:
+      trade_or_business: [Trade or Business Income Indicator, Trade or Business Checkbox]
+      refund_year: [Year of Refund]
+      offset: [1099G Offset]
+  1099-K:
+    title: Payment Card and Third Party Network
+    money:
+      gross_amount: [Gross Amount of Payment Card/Third Party Network Transactions, Gross Amount, Gross Amount of Payment Card/Third Party Transactions]
+      card_not_present: [Card Not Present Transactions]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      state_withheld: [State Tax Withheld]
+      month_jan: [January, January Amount, Gross Amount January, Jan]
+      month_feb: [February, February Amount, Gross Amount February, Feb]
+      month_mar: [March, March Amount, Gross Amount March, Mar]
+      month_apr: [April, April Amount, Gross Amount April, Apr]
+      month_may: [May, May Amount, Gross Amount May, May]
+      month_jun: [June, June Amount, Gross Amount June, Jun]
+      month_jul: [July, July Amount, Gross Amount July, Jul]
+      month_aug: [August, August Amount, Gross Amount August, Aug]
+      month_sep: [September, September Amount, Gross Amount September, Sep]
+      month_oct: [October, October Amount, Gross Amount October, Oct]
+      month_nov: [November, November Amount, Gross Amount November, Nov]
+      month_dec: [December, December Amount, Gross Amount December, Dec]
+    text:
+      transaction_count: [Number of Payment Transactions]
+      merchant_category_code: [Merchant Category Code]
+      pse_indicator: [PSE-EPF Indicator]
+      card_or_network: [Payment Card/Third Party Network Checkbox]
+  1099-OID:
+    title: Original Issue Discount
+    money:
+      oid: [Original Issue Discount]
+      other_periodic_interest: [Other Periodic Interest]
+      early_withdrawal_penalty: [Early Withdrawal Penalty]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      market_discount: [Market Discount]
+      acquisition_premium: [Acquisition Premium]
+      oid_treasury: [Original Issue Discount on U.S. Treasury Obligations]
+      investment_expenses: [Investment Expenses]
+      bond_premium: [Bond Premium]
+      tax_exempt_oid: [Tax-Exempt OID]
+      state_withheld: [State Tax Withheld]
+    text:
+      description: [Description]
+  1099-S:
+    title: Real Estate Transactions
+    money:
+      gross_proceeds: [Gross Proceeds]
+      buyer_real_estate_tax: [Buyer's Part of Real Estate Tax, Buyer's Part of the Real Estate Tax]
+    date:
+      closing_date: [Date of Closing]
+    text:
+      property_description: [Address or Legal Description, Property Description]
+      property_or_services: [Transfer Indicator, Property or Services Indicator]
+      foreign_person: [Foreign Indicator, Foreign Person Indicator]
+  1099-C:
+    title: Cancellation of Debt
+    money:
+      debt_discharged: [Amount of Debt Discharged]
+      interest_included: [Interest if Included in Box 2, Interest Included in Debt]
+      fair_market_value: [Fair Market Value of Property]
+    date:
+      identifiable_event_date: [Date of Identifiable Event]
+    text:
+      debt_description: [Debt Description]
+      identifiable_event_code: [Identifiable Event Code]
+      personally_liable: [Debtor Personally Liable, Was Debtor Personally Liable for Repayment]
+  1099-A:
+    title: Acquisition or Abandonment of Property
+    money:
+      principal_outstanding: [Balance of Principal Outstanding]
+      fair_market_value: [Fair Market Value of Property]
+    date:
+      acquisition_date: [Date of Lender's Acquisition or Knowledge of Abandonment]
+    text:
+      property_description: [Description of Property]
+      personally_liable: [Borrower Personally Liable for Repayment]
+  1099-PATR:
+    title: Patronage Dividends
+    money:
+      patronage_dividends: [Patronage Dividends]
+      nonpatronage_distributions: [Nonpatronage Distributions, Nonpatronage Dividends]
+      per_unit_retain: [Per-Unit Retain Allocations]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      redemption_of_certificates: [Redemption of Nonqualified Notices and Retain Allocations, Redeemed Nonqualified Notices]
+      section_199a_qualified: [Section 199A(a) Qualified Items]
+      section_199a_g_deduction: [Section 199A(g) Deduction]
+      qualified_payments: [Qualified Payments]
+      investment_credit: [Investment Credit]
+      work_opportunity_credit: [Work Opportunity Credit]
+      other_credits_deductions: [Other Credits and Deductions]
+    text:
+      specified_coop: [Specified Coop]
+  1099-SA:
+    title: HSA and MSA Distributions
+    money:
+      gross_distribution: [Gross Distribution]
+      earnings_on_excess: [Earnings on Excess Contributions, Earnings on Excess Cont.]
+      fair_market_value: [Fair Market Value on Date of Death]
+    text:
+      distribution_code: [Distribution Code]
+      account_type: [HSA/Archer MSA Indicator, Account Type, HSA/Archer MSA/MA MSA]
+  1099-Q:
+    title: Education Program Distributions
+    money:
+      gross_distribution: [Gross Distribution]
+      earnings: [Earnings]
+      basis: [Basis]
+    text:
+      trustee_transfer: [Trustee-to-Trustee Transfer Indicator]
+      program_type: [Program Type, Private/State/Coverdell ESA]
+      not_designated_beneficiary: [Not Designated Beneficiary]
+  1098:
+    title: Mortgage Interest
+    money:
+      mortgage_interest: [Mortgage Interest Received from Payer/Borrower, Mortgage Interest Received from Payer(s)/Borrower(s), Mortgage Interest Received]
+      outstanding_principal: [Outstanding Mortgage Principle, Outstanding Mortgage Principal]
+      points_paid: [Points Paid on Purchase of Principal Residence]
+      refund_overpaid_interest: [Refund of Overpaid Interest]
+      mortgage_insurance_premiums: [Mortgage Insurance Premiums]
+      real_estate_taxes: [Real Estate Taxes]
+    date:
+      origination_date: [Mortgage Origination Date]
+      acquisition_date: [Mortgage Acquisition Date]
+    text:
+      property_address: [Address of Property Securing Mortgage, Property Address]
+      number_of_properties: [Number of Mortgaged Properties]
+      property_address_verification: [Property Address Verification, Address of Property Verification Checkbox]
+      other_information: [Other Information from Recipient, Other]
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+  1098-E:
+    title: Student Loan Interest
+    money:
+      student_loan_interest: [Student Loan Interest Received by Lender, Student Loan Interest]
+    text:
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+      origination_fees_excluded: [Check if Box 1 Does Not Include Loan Origination Fees]
+  1098-T:
+    title: Tuition Statement
+    money:
+      payments_received: [Payments Received for Qualified Tuition and Related Expenses, Payments Received, Qualified Tuition and Related Expenses]
+      scholarships_or_grants: [Scholarships or Grants]
+      adjustments_prior_year: [Adjustments Made for a Prior Year]
+      adjustments_scholarships: [Adjustments to Scholarships or Grants for a Prior Year]
+      insurance_refund: [Ins. Reimb./Refund, Insurance Contract Reimbursement/Refund]
+    text:
+      half_time_student: [At Least Half-Time Student Indicator]
+      graduate_student: [Graduate Student Indicator]
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+      academic_period_next_year: [Checkbox Academic Period Jan-Mar]
+      student_tin_indicator: [Student's TIN Indicator]
+  5498:
+    title: IRA Contribution Information
+    money:
+      ira_contributions: [IRA Contributions]
+      rollover_contributions: [Rollover Contributions]
+      roth_conversion: [Roth IRA Conversion Amount, Roth Conversion Amount]
+      recharacterized_contributions: [Recharacterized Contributions]
+      fair_market_value: [Fair Market Value of Account]
+      sep_contributions: [SEP Contributions]
+      simple_contributions: [SIMPLE Contributions]
+      roth_contributions: [Roth IRA Contributions]
+      rmd_amount: [RMD Amount]
+      postponed_contribution: [Postponed Contribution, Postponed/Late Contribution]
+      fmv_specified_assets: [Fair Market Value of certain specified assets]
+      life_insurance_cost: [Life Insurance Cost Included in Box 1]
+    text:
+      rmd_date: [RMD Date]
+      rmd_subsequent_year: [Required Minimum Distribution (RMD) for Subsequent Year, RMD for Subsequent Year]
+      account_type: [IRA Indicator, Account Type]
+      sep_code: [SEP Code]
+      ira_code: [IRA Code]
+      simple_code: [Simple Code]
+      roth_code: [Roth IRA Code]
+      contribution_year: [Year]
+      postponed_contribution_code: [Postponed Contribution Code]
+      repayments_code: [Repayments Code]
+  5498-SA:
+    title: HSA and MSA Contributions
+    money:
+      contributions: [HSA Contributions, Employee or Self-Employed Person's Archer MSA Contributions]
+      total_contributions: [Total Contributions Made]
+      rollover_contributions: [Rollover Contributions]
+      fair_market_value: ['Fair Market Value of HSA, Archer MSA or MA MSA']
+  K-1:
+    title: Schedule K-1 Pass-Through
+    money:
+      ordinary_business_income: [Ordinary Business Income, Ordinary Business Income (Loss), Ordinary Income K - 1, Ordinary Income K-1, Ordinary Income]
+      net_rental_real_estate: [Net Rental Real Estate Income, Net Rental Real Estate Income (Loss), Real Estate]
+      other_net_rental: [Other Net Rental Income, Other Net Rental Income (Loss), Other Rental, Other Rental Income]
+      guaranteed_payments: [Guaranteed Payments]
+      interest_income: [Interest, Interest Income]
+      ordinary_dividends: [Ordinary Dividends, Dividends]
+      royalties: [Royalties]
+      net_short_term_gain: [Net Short-Term Capital Gain, Net Short-Term Capital Gain (Loss), Short-Term Capital Gain]
+      net_long_term_gain: [Net Long-Term Capital Gain, Net Long-Term Capital Gain (Loss), Long-Term Capital Gain]
+      section_179: [Section 179 Deduction, Section 179 Expenses]
+      self_employment_earnings: [Self-Employment Earnings, Self-Employment Earnings (Loss)]
+      distributions: [Distributions]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      nonrecourse_liabilities_end: [Nonrecourse Ending]
+      recourse_liabilities_end: [Recourse Ending]
+      qualified_dividends: [Qualified Dividends]
+      credits_amount: [Credits]
+      other_portfolio_income: [Other Portfolio and Nonbusiness Income]
+      directly_apportioned_deductions: [Directly Apportioned Deductions]
+      estate_tax_deduction: [Estate Tax Deduction]
+    text:
+      entity_type: [Entity Type]
+      capital_share_begin: [Partner Share of Capital Beginning]
+      capital_share_end: [Partner Share of Capital Ending]
+      stock_percentage: [Percentage of Stock, Shareholder's Percentage of Stock]
+      schedule_k3: [Schedule K-3]
+      reporting_entity_tin: [TIN of Entity Responsible for Reporting]
+      reporting_entity_name: [Name of Entity Responsible for Reporting]
+      reporting_entity_type: [Type of Entity]
+      credits_code_1: [Credits Code 1]
+      credits_code_2: [Credits Code 2]
+      other_information_code: [Other Information Code A-ZZ or blank]
+    date:
+      period_begin: [Beginning Tax Period]
+      period_end: [Ending Tax Period]
+  1042-S:
+    title: Foreign Person's U.S. Source Income
+    money:
+      gross_income: [Gross Income]
+      fed_withheld: [Federal Tax Withheld, Federal Income Tax Withheld, Tax Withheld, Backup Withholding]
+      withholding_by_other_agents: [Withholding by Other Agents]
+    text:
+      income_code: [Income Code]
+      exemption_code: [Exemption Code]
+  SSA-1099:
+    title: Social Security Benefits
+    money:
+      net_benefits: [Net Benefits for the Year, Net Benefits, Net Benefits for]
+      benefits_paid: [Benefits Paid, Total Benefits Paid, Pensions and Annuities (Total Benefits Paid)]
+      benefits_repaid: [Benefits Repaid to SSA]
+      fed_withheld: [Voluntary Federal Income Tax Withheld, Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+    text:
+      trust_fund: [Trust Fund Indicator]
+      payment_source: [SSA/RRB Payments]
+  1099-B:
+    title: Broker and Barter Exchange Proceeds
+    money:
+      proceeds: [Proceeds, Proceeds Less Commissions and Option Premiums, Gross Proceeds, 'Stocks, Bonds Gross Amount']
+      cost_basis: [Cost or Other Basis, Cost or Basis]
+      accrued_market_discount: [Accrued Market Discount, Accrued Market Discount Amount]
+      wash_sale: [Wash Sale Loss Disallowed, Wash Sale Loss Amount Disallowed, Wash Sale Disallowed]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      state_withheld: [State Tax Withheld]
+      profit_closed_contracts: [Profit or (Loss) Realized in Current Year on Closed Contracts, Realized Profit or (Loss)]
+      aggregate_profit: [Aggregate Profit or (Loss)]
+      bartering: [Bartering]
+      unrealized_prior: [Unrealized Profit or (Loss) on Open Contracts 12/31 Prior Year, Unrealized Profit or (Loss) 12/31 Prior Year]
+      unrealized_current: [Unrealized Profit or (Loss) on Open Contracts 12/31 Current Year, Unrealized Profit or (Loss) 12/31 Current Year]
+    date:
+      date_sold: [Date Sold or Disposed, Date of Sale or Exchange, Date Sold]
+      date_acquired: [Date Acquired]
+    text:
+      description: [Property Description, Description of Property, Description]
+      cusip: [CUSIP Number, CUSIP]
+      quantity: [Number of Shares, Quantity Sold]
+      box_8949: [Applicable Check Box of Form 8949, Applicable Checkbox on Form 8949, Form 8949 Check Box]
+      term: [Type of Gain or Loss Code, Type of Gain or Loss, Short-term Long-term Indicator, Short Term Long Term]
+      noncovered: [Noncovered Security Indicator, Noncovered Security, Non-covered Security, Check if Noncovered Security]
+      basis_reported: [Basis Reported to IRS, Basis Reported to the IRS, Check if Basis Reported to IRS]
+      reported_to_irs: [Proceeds reported to IRS, Reported to IRS, Gross Proceeds Indicator]
+      loss_not_allowed: [Loss Not Allowed Indicator, Loss is/is not allowed based on amount in 1f, Loss Not Allowed Based on Proceeds]
+      aggregate_indicator: [Gross proceeds reported in 1f is an aggregate amount for]
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+      proceeds_from: [Proceeds from, Proceeds From, Check if Proceeds From, Check if Proceeds from QOF]
+  1099-DA:
+    title: Digital Asset Proceeds From Broker Transactions
+    money:
+      proceeds: [Proceeds, Proceeds Less Commissions and Option Premiums, Gross Proceeds, 'Stocks, Bonds Gross Amount']
+      cost_basis: [Cost or Other Basis, Cost or Basis, Cost Basis]
+      accrued_market_discount: [Accrued Market Discount, Accrued Market Discount Amount]
+      wash_sale: [Wash Sale Loss Disallowed, Wash Sale Loss Amount Disallowed, Wash Sale Disallowed]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld, Federal Tax Withheld, Backup Withholding]
+      state_withheld: [State Tax Withheld]
+      bartering: [Bartering]
+      nft_creator_proceeds: [Aggregate Gross Proceeds of Specified NFTs from First Sales by a Creator or Minter, Aggregate Gross Proceeds of Specified NFTs]
+    date:
+      date_sold: [Date Sold or Disposed, Date of Sale or Exchange, Date Sold]
+      date_acquired: [Date Acquired]
+      transfer_in_date: [Transfer-in Date]
+    text:
+      description: [Digital Asset, Name of Digital Asset, Digital Asset Name, Property Description, Description of Property, Description]
+      cusip: [Code for Digital Asset, Digital Asset Code, Token Code, CUSIP Number, CUSIP]
+      quantity: [Number of Units, Units, Number of Shares, Quantity Sold]
+      box_8949: [Applicable Check Box of Form 8949, Applicable Checkbox on Form 8949, Form 8949 Check Box]
+      term: [Type of Gain or Loss Code, Type of Gain or Loss, Short-term Long-term Indicator, Short Term Long Term]
+      noncovered: [Noncovered Security Indicator, Noncovered Security, Non-covered Security, Check if Noncovered Security]
+      basis_reported: [Basis Reported to IRS, Basis Reported to the IRS, Check if Basis Reported to IRS]
+      reported_to_irs: [Proceeds reported to IRS, Reported to IRS, Gross Proceeds Indicator]
+      loss_not_allowed: [Loss Not Allowed Indicator, Loss is/is not allowed based on amount in 1f, Loss Not Allowed Based on Proceeds]
+      aggregate_indicator: [Gross Proceeds Reported is an Aggregate Amount for, Gross proceeds reported in 1f is an aggregate amount for]
+      second_notice: [Second Notice Indicator]
+      fatca: [FATCA Filing Requirement]
+      proceeds_from: [Proceeds from, Proceeds From, Check if Proceeds From, Check if Proceeds from QOF]
+      proceeds_only_cash: [Proceeds Only Cash]
+      customer_acquisition: [Customer Acquisition]
+      stablecoin_nft_count: [Number of Stablecoin or NFT Transactions]
+      units_transferred_in: [Number of Units Transferred In]
+  1099-LTC:
+    title: Long-Term Care and Accelerated Death Benefits
+    money:
+      gross_ltc_benefits: [Gross Long-Term Care Benefits Paid, Gross Long Term Care Benefits Paid]
+      accelerated_death_benefits: [Accelerated Death Benefits Paid]
+    text:
+      payment_type: [Per Diem or Reimbursed Amount, Per Diem, Reimbursed Amount]
+      qualified_contract: [Qualified Contract]
+      insured_status: [Chronically Ill, Terminally Ill]
+    date:
+      date_certified: [Date Certified]
+  1099-H:
+    title: Health Coverage Tax Credit Advance Payments
+    money:
+      hctc_payments: [Gross Amount of Health Insurance Advance Payments, Gross Amount of HCTC Advance Payments]
+  1099-QA:
+    title: Distributions From ABLE Accounts
+    money:
+      gross_distribution: [Gross Distribution]
+      earnings: [Earnings]
+      basis: [Basis]
+    text:
+      program_transfer: [Program-to-Program Transfer]
+      death_disability: [Death or Disability]
+  1099-SB:
+    title: Seller's Investment in Life Insurance Contract
+    money:
+      investment_in_contract: [Investment in Contract]
+      surrender_amount: [Surrender Amount]
+  1099-LS:
+    title: Reportable Life Insurance Sale
+    money:
+      amount_paid: [Amount Paid to Payment Recipient, Amount Paid]
+    date:
+      sale_date: [Date of Sale]
+  1099-CAP:
+    title: Changes in Corporate Control and Capital Structure
+    money:
+      aggregate_amount: [Aggregate Amount Received, Aggregate Amount Rec'd]
+    date:
+      exchange_date: [Date of Sale or Exchange]
+    text:
+      shares_exchanged: [Number of Shares Exchanged, No. of Shares Exchanged]
+      classes: [Classes of Stock Exchanged]
+  1098-C:
+    title: Contributions of Motor Vehicles, Boats, and Airplanes
+    money:
+      gross_proceeds: [Gross Proceeds From Sale]
+      goods_services_value: [Value of Goods or Services Provided in Exchange for the Vehicle]
+    date:
+      contribution_date: [Date of Contribution]
+    text:
+      vin: [Vehicle or Other Identification Number]
+      odometer: [Odometer Mileage]
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+      year_make_model: [Year/Make/Model]
+  1098-Q:
+    title: Qualifying Longevity Annuity Contract
+    money:
+      premiums_paid: [Premiums Paid, Total Premiums]
+      annual_benefit: [Annual Benefit Amount, Annuity Amount on Start Date]
+      fair_market_value: [FMV of Qualifying Longevity Annuity Contract, Fair Market Value, FMV of QLAC]
+    date:
+      start_date: [Start Date, Annuity Start Date]
+    text:
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+  1098-F:
+    title: Fines, Penalties, and Other Amounts
+    money:
+      total_required: [Total Amount Required to be Paid]
+      amount_paid: [Amount Paid]
+      restitution: [Amount of Restitution]
+      compliance: [Amount to Come Into Compliance]
+    text:
+      payer_tin: [Recipient's Federal Identification Number (FIN), Recipient's Federal Identification Number, Lender's Federal Identification Number (FIN)]
+      recipient_tin: [Payer's Social Security Number, Payer's Identification Number]
+      court_or_entity: [Court or Entity]
+      case_number: [Case Number]
+      payment_code: [Code]
+    date:
+      order_date: [Date of Order]
+  5498-ESA:
+    title: Coverdell ESA Contribution Information
+    money:
+      esa_contributions: [Coverdell ESA Contributions]
+      rollover_contributions: [Rollover Contributions]
+  5498-QA:
+    title: ABLE Account Contribution Information
+    money:
+      able_contributions: [ABLE Contributions]
+      rollover_contributions: [ABLE to ABLE Rollovers, Rollover Contributions]
+      fair_market_value: [Fair Market Value of Account]
+  '3921':
+    title: Exercise of an Incentive Stock Option
+    date:
+      grant_date: [Date Option Granted]
+      exercise_date: [Date Option Exercised]
+    text:
+      exercise_price: [Exercise Price Per Share]
+      fmv_exercise: [Fair Market Value Per Share on Exercise Date]
+      shares: [Number of Shares Transferred, No. of Shares Transferred]
+  '3922':
+    title: Transfer of Stock Acquired Through an ESPP
+    date:
+      grant_date: [Date Option Granted]
+      exercise_date: [Date Option Exercised]
+      title_transfer_date: [Date Legal Title Transferred]
+    text:
+      fmv_grant: [Fair Market Value Per Share on Grant Date]
+      fmv_exercise: [Fair Market Value Per Share on Exercise Date]
+      exercise_price_paid: [Exercise Price Paid Per Share]
+      shares: [Number of Shares Transferred, No. of Shares Transferred]
+  RRB-1099:
+    title: Railroad Retirement Social Security Equivalent Benefits
+    money:
+      net_sseb: [Net Social Security Equivalent Benefit, Net SSEB, Net Social Security Equivalent Benefit Portion of Tier 1 Paid in]
+      benefits_paid: [Total Benefits Paid, Pensions and Annuities (Total Benefits Paid)]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld]
+    text:
+      trust_fund: [Trust Fund Indicator]
+      payment_source: [SSA/RRB Payments]
+  RRB-1099-R:
+    title: Railroad Retirement Annuities and Pensions
+    money:
+      gross_distribution: [Total Gross Paid, Gross Distribution]
+      employee_contributions: [Employee Contributions]
+      fed_withheld: [Federal Income Tax Withheld, Tax Withheld]
+  1097-BTC:
+    title: Bond Tax Credit
+    money:
+      total_credit: [Total, Total Credit Amount]
+    text:
+      credit_code: [Code]
+      bond_type_code: [Bond Type Code]
+      unique_identifier: [Unique Identifier]
+ignored_labels: [Trustee, Trustee's or Issuer's Name, Transferor, Filer, Lender, Recipient, Employee, Borrower, Student, Debtor, Participant, Tracking Number, Response Date, Form Type, Street Address, Street
+    Address (cont.), 'City, State and Zip Code', Insured's Name, Customer File Number, Employee Number, Recipient/Lender, Payer/Borrower, Corporation, Shareholder, Partnership, Partner, Beneficiary, Estate
+    or Trust, Creditor, Donee, Donor, Insured]

@@ -1,0 +1,105 @@
+This Product Contains Sensitive Taxpayer Data
+Wage and Income Transcript
+Request Date: 09-30-2026
+Response Date: 09-30-2026
+Tracking Number: 100000000000
+TIN Provided:
+Tax Period Requested: 12-31-2025
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Name: SAMPLE BROKERAGE
+Name (cont.): SECURITIES INC.
+Street Address: 300 SAMPLE PLAZA
+Street Address (cont.):
+City, State and Zip Code: SAMPLE CITY, ST 99999
+Taxpayer Identification Number (TIN): 00-0000002
+Recipient:
+Name: SAMPLE TAXPAYER
+Name (cont.):
+Street Address: 100 EXAMPLE ST
+Street Address (cont.):
+City, State and Zip Code: ANYTOWN, WA 99999
+TIN: XXX-XX-0000
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 05-01-2025
+Proceeds: $1,500.00
+Cost or Basis: $1,000.00
+Description: SAMPLE ETF
+Date acquired: 00-00-0000
+Type of Gain or Loss Code: Short-term
+Loss Not Allowed Indicator: Box not checked
+Proceeds from: Nothing checked
+Applicable Check Box on Form 8949: Short term transaction for which the cost or other
+basis is being reported to the IRS
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Name: SAMPLE BROKERAGE
+Name (cont.): SECURITIES INC.
+Street Address: 300 SAMPLE PLAZA
+City, State and Zip Code: SAMPLE CITY, ST 99999
+TIN: 00-0000002
+Name: SAMPLE TAXPAYER
+Street Address: 100 EXAMPLE ST
+City, State and Zip Code: ANYTOWN, WA 99999
+Taxpayer Identification Number (TIN): XXX-XX-0000
+Submission Type: Original document
+Date Sold or Disposed: 06-01-2025
+Proceeds: $2,400.00
+Cost or Basis: $1,900.00
+Description: SAMPLE GOLD TRUST
+Date acquired: 00-00-0000
+Type of Gain or Loss Code: Long-term
+Proceeds from: Collectibles
+Applicable Check Box on Form 8949: Long term transaction for which the cost or other
+basis is being reported to the IRS
+Form 1099-DA Digital Asset Proceeds From Broker Transactions
+Payer:
+Name: SAMPLE DIGITAL EXCHANGE LLC
+Street Address: 900 LEDGER WAY
+City, State and Zip Code: SAMPLE CITY, ST 99999
+Taxpayer Identification Number (TIN): 00-0000009
+Recipient:
+Name: SAMPLE TAXPAYER
+TIN: XXX-XX-0000
+Submission Type: Original document
+Code for Digital Asset: SMPL
+Digital Asset: SAMPLE COIN
+Date Sold or Disposed: 03-14-2025
+Proceeds: $4,200.00
+Cost or Basis:
+Proceeds From: Nothing checked
+Proceeds Only Cash: Box not checked
+Customer Acquisition: Box not checked
+Loss Not Allowed Indicator: Box not checked
+Gross Proceeds Reported is an Aggregate Amount for: Box not checked
+Number of Stablecoin or NFT Transactions: 0
+Number of Units Transferred In: 2.5
+Transfer-in Date: 01-10-2025
+Type of Gain or Loss Code: Short-term
+Applicable Check Box on Form 8949: Short term digital asset transaction for which the
+cost or other basis is not being reported to the IRS
+Form 1099-NEC
+Payer:
+Name: SAMPLE CONSULTING CLIENT INC
+Street Address: 500 OFFICE PKWY
+City, State and Zip Code: SAMPLE CITY, ST 99999
+Taxpayer Identification Number (TIN): 00-0000005
+Recipient:
+Name: SAMPLE TAXPAYER
+TIN: XXX-XX-0000
+Submission Type: Original document
+Second Notice Indicator: No second notice
+Nonemployee: $12,345.00
+Federal Income Tax Withheld: $0.00
+Form 1099-INT
+Payer:
+Name: SAMPLE BANK NA
+City, State and Zip Code: SAMPLE CITY, ST 99999
+Taxpayer Identification Number (TIN): 00-0000004
+Recipient:
+Name: SAMPLE TAXPAYER
+TIN: XXX-XX-0000
+Interest: $210.00
+Foreign Country or US Territory:
+Bond CUSIP Number:
+This Product Contains Sensitive Taxpayer Data

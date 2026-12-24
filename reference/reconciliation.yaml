@@ -1,0 +1,220 @@
+# Return Match: what the IRS has (Wage & Income transcript) against what the
+# return reported (Tax Return Transcript), category by category.
+#
+# This mirrors how the IRS's automated underreporter program finds CP2000 cases:
+# information returns compared with the filed return. The IRS's actual matching
+# rules and tolerances are not public. These checks are the firm's own.
+#
+# irs:    (form, field) pairs summed from the W&I transcript. __ANY__ = every form.
+# ret:    return transcript keys from return_map.yaml, summed.
+# ret_alt: optional second set; the larger of ret and ret_alt is used (for the
+#          2018 return, which printed IRAs and pensions as one combined line).
+# risk:   which direction is a problem.
+#   return_lower   flag when the return shows less than the IRS has (unreported income)
+#   return_higher  flag when the return shows more (overclaimed deduction or credit)
+#   either         flag both ways
+#   presence       flag when the IRS shows activity and the return shows none
+#   combined       several checks above share the same return line, so each can match it
+#                  alone. Adds their forms together and flags only the shortfall those rows
+#                  (listed in members) do not already show. A member that matched then points
+#                  here instead. Must come after its members.
+# distributions: for a presence check, the check whose amount could be all the return line holds
+# severity: high = likely notice, review = often explainable, needs a look
+
+checks:
+  - id: wages
+    label: Wages (W-2 box 1)
+    irs: [[W-2, wages]]
+    ret: [wages]
+    risk: return_lower
+    severity: high
+    why: The wages line can also hold amounts with no W-2, so a higher return figure is normal.
+
+  - id: taxable_interest
+    label: Taxable interest
+    irs: [[1099-INT, interest], [1099-INT, savings_bond_interest], [1099-OID, oid], [1099-OID, other_periodic_interest]]
+    ret: [taxable_interest]
+    risk: return_lower
+    severity: high
+    why: Nominee interest, accrued interest paid at purchase, and bond premium can lower the return figure; Schedule B should show the reduction.
+
+  - id: tax_exempt_interest
+    label: Tax-exempt interest
+    irs: [[1099-INT, tax_exempt_interest], [1099-DIV, exempt_interest_dividends], [1099-OID, tax_exempt_oid]]
+    ret: [tax_exempt_interest]
+    risk: return_lower
+    severity: review
+    why: Not taxed, but it feeds the Social Security and premium tax credit calculations.
+
+  - id: ordinary_dividends
+    label: Ordinary dividends
+    irs: [[1099-DIV, ordinary_dividends]]
+    ret: [ordinary_dividends]
+    risk: return_lower
+    severity: high
+    why: Nominee dividends can lower the return figure; Schedule B should show the reduction.
+
+  - id: qualified_dividends
+    label: Qualified dividends
+    irs: [[1099-DIV, qualified_dividends]]
+    ret: [qualified_dividends]
+    risk: return_higher
+    severity: review
+    why: Claiming more qualified dividends than reported gets a lower tax rate the IRS will question.
+
+  - id: capital_activity
+    label: Broker sales reported (1099-B, 1099-DA proceeds)
+    irs: [[1099-B, proceeds], [1099-DA, proceeds]]
+    ret: [capital_gain, other_gains]
+    risk: presence
+    distributions: capital_gain_distributions
+    severity: high
+    why: The return transcript shows only the net gain or loss, not proceeds. This check only catches sales left off entirely. Tie proceeds to Form 8949 in the return itself.
+
+  - id: capital_gain_distributions
+    label: Capital gain distributions (1099-DIV box 2a)
+    irs: [[1099-DIV, capital_gain_distributions]]
+    ret: [capital_gain]
+    risk: presence
+    severity: review
+    why: Reported on Schedule D or directly on the 1040; only a missing capital gain line is caught here.
+
+  - id: retirement_gross
+    label: Retirement distributions, gross (1099-R)
+    irs: [[1099-R, gross_distribution], [RRB-1099-R, gross_distribution]]
+    ret: [ira_total, pension_total]
+    ret_alt: [ira_pension_combined]
+    risk: return_lower
+    severity: high
+    why: The gross amount must be reported even when the distribution was rolled over or is not taxable. This is a common notice.
+
+  - id: retirement_taxable
+    label: Retirement distributions, taxable (1099-R)
+    irs: [[1099-R, taxable_amount]]
+    ret: [ira_taxable, pension_taxable]
+    ret_alt: [ira_pension_combined_taxable]
+    risk: return_lower
+    severity: review
+    why: Rollovers, after-tax basis (Form 8606), and qualified charitable distributions lower the taxable figure legitimately. Confirm each one is documented.
+
+  - id: social_security
+    label: Social Security and railroad benefits
+    irs: [[SSA-1099, net_benefits], [RRB-1099, net_sseb]]
+    ret: [social_security_total]
+    risk: return_lower
+    severity: high
+    why: Total benefits must be reported even when none are taxable.
+
+  - id: unemployment
+    label: Unemployment compensation
+    irs: [[1099-G, unemployment]]
+    ret: [unemployment]
+    risk: return_lower
+    severity: high
+    why: Repayments in the same year can lower it legitimately.
+
+  - id: state_refund
+    label: State and local tax refunds
+    irs: [[1099-G, state_tax_refund]]
+    ret: [state_refunds]
+    risk: return_lower
+    severity: review
+    why: Taxable only if the client itemized the year the tax was paid and got a benefit. Often correctly left off.
+
+  - id: nonemployee_comp
+    label: Nonemployee and other business payments (1099-NEC, 1099-MISC)
+    irs: [[1099-NEC, nonemployee_compensation], [1099-MISC, medical_payments], [1099-MISC, fishing_boat_proceeds], [1099-MISC, crop_insurance]]
+    ret: [sch_c_gross_receipts, sch_c_other_income, other_income]
+    risk: return_lower
+    severity: high
+    why: Compared with Schedule C receipts plus other income, so a match does not prove the right schedule was used.
+
+  - id: payment_card
+    label: Payment card and third-party network (1099-K)
+    irs: [[1099-K, gross_amount]]
+    ret: [sch_c_gross_receipts, sch_c_other_income, other_income]
+    risk: return_lower
+    severity: review
+    why: 1099-K gross can include the same income as a 1099-NEC, refunds, and personal transfers. Expect differences; document them.
+
+  - id: rents_royalties
+    label: Rents and royalties (1099-MISC)
+    irs: [[1099-MISC, rents], [1099-MISC, royalties]]
+    ret: [sch_e_total_rents, sch_e_total_royalties]
+    risk: return_lower
+    severity: high
+    why: Rents paid to a property manager may be reported to the manager instead. A higher return figure is normal.
+
+  - id: gambling
+    label: Gambling winnings (W-2G)
+    irs: [[W-2G, gross_winnings]]
+    ret: [other_income]
+    risk: return_lower
+    severity: review
+    why: Other income holds more than gambling, so a match here does not prove the winnings were reported.
+
+  - id: cancellation_of_debt
+    label: Cancellation of debt (1099-C)
+    irs: [[1099-C, debt_discharged]]
+    ret: [other_income]
+    risk: return_lower
+    severity: review
+    why: Excluded debt (Form 982, insolvency, qualified principal residence) is not on the income line. Confirm Form 982 was filed.
+
+  - id: misc_other_income
+    label: Other income (1099-MISC box 3)
+    irs: [[1099-MISC, other_income]]
+    ret: [sch_c_gross_receipts, sch_c_other_income, other_income]
+    risk: return_lower
+    severity: review
+    why: Can belong on Schedule C or on the other income line, so both are counted. Confirm which one was used.
+
+  - id: other_income_combined
+    label: Gambling and canceled debt together, other income line
+    irs: [[W-2G, gross_winnings], [1099-C, debt_discharged]]
+    ret: [other_income]
+    risk: combined
+    members: [gambling, cancellation_of_debt]
+    severity: review
+    why: These forms share one line on the return, so each can match it while another is missing. Excluded debt is a normal reason for a shortfall. Confirm Form 982 was filed.
+
+  - id: business_and_other_combined
+    label: All business and other income forms together
+    irs: [[1099-NEC, nonemployee_compensation], [1099-MISC, medical_payments], [1099-MISC, fishing_boat_proceeds], [1099-MISC, crop_insurance], [1099-MISC, other_income], [1099-K, gross_amount], [W-2G, gross_winnings], [1099-C, debt_discharged]]
+    ret: [sch_c_gross_receipts, sch_c_other_income, other_income]
+    risk: combined
+    members: [nonemployee_comp, payment_card, misc_other_income, gambling, cancellation_of_debt, other_income_combined]
+    severity: review
+    why: These forms share Schedule C and other income, so each can match while another is missing. Card payments that repeat 1099-NEC income, refunds, crop insurance on Schedule F, and excluded debt are normal reasons for a shortfall. Document which applies.
+
+  - id: fed_withholding
+    label: Federal income tax withheld, all forms
+    irs: [[__ANY__, fed_withheld]]
+    ret: [fed_withheld]
+    risk: either
+    severity: high
+    why: Higher on the return means the IRS will disallow the excess unless a document missing from the transcript supports it. Lower means a credit went unclaimed.
+
+  - id: mortgage_interest
+    label: Mortgage interest (1098) vs Schedule A
+    irs: [[1098, mortgage_interest]]
+    ret: [mortgage_interest_financial]
+    risk: return_higher
+    severity: review
+    why: Only meaningful when the client itemized. Interest on rental or business property belongs on another schedule, so a lower figure is often right.
+
+  - id: student_loan_interest
+    label: Student loan interest (1098-E)
+    irs: [[1098-E, student_loan_interest]]
+    ret: [student_loan_interest]
+    risk: return_higher
+    severity: review
+    why: A deduction larger than lenders reported needs support. The deduction is also capped, so a lower figure is normal.
+
+  - id: early_withdrawal_penalty
+    label: Early withdrawal penalty (1099-INT box 2)
+    irs: [[1099-INT, early_withdrawal_penalty], [1099-OID, early_withdrawal_penalty]]
+    ret: [early_withdrawal_penalty]
+    risk: return_higher
+    severity: review
+    why: A deduction larger than banks reported needs support.

@@ -1,0 +1,189 @@
+{
+  "digital_asset_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 15500.0,
+    "capital_transactions": 3,
+    "dollar_amounts_captured": 14,
+    "dollar_total_captured": 19600.0,
+    "federal_withholding": 0,
+    "forms": [
+      "1099-B",
+      "1099-DA",
+      "1099-ZZ"
+    ],
+    "records": 4,
+    "records_flagged": 4,
+    "stray_dollar_amounts": 1,
+    "unknown_forms": [
+      "1099-ZZ"
+    ],
+    "unmapped_labels": 1
+  },
+  "k1_w2_1098_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 0,
+    "capital_transactions": 0,
+    "dollar_amounts_captured": 18,
+    "dollar_total_captured": 580385.0,
+    "federal_withholding": 11000.0,
+    "forms": [
+      "1098",
+      "1099-DIV",
+      "5498",
+      "K-1",
+      "W-2"
+    ],
+    "records": 7,
+    "records_flagged": 0,
+    "stray_dollar_amounts": 0,
+    "unknown_forms": [],
+    "unmapped_labels": 0
+  },
+  "labeled_party_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 8100.0,
+    "capital_transactions": 3,
+    "dollar_amounts_captured": 17,
+    "dollar_total_captured": 23555.0,
+    "federal_withholding": 0,
+    "forms": [
+      "1099-B",
+      "1099-DA",
+      "1099-INT",
+      "1099-NEC"
+    ],
+    "records": 5,
+    "records_flagged": 3,
+    "stray_dollar_amounts": 0,
+    "unknown_forms": [],
+    "unmapped_labels": 0
+  },
+  "legacy_samples_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 4000.0,
+    "capital_transactions": 1,
+    "dollar_amounts_captured": 53,
+    "dollar_total_captured": 849437.0,
+    "federal_withholding": 6700.0,
+    "forms": [
+      "1098",
+      "1099-B",
+      "1099-G",
+      "1099-INT",
+      "1099-K",
+      "1099-NEC",
+      "1099-S",
+      "5498",
+      "K-1",
+      "RRB-1099-R",
+      "W-2"
+    ],
+    "records": 12,
+    "records_flagged": 7,
+    "stray_dollar_amounts": 0,
+    "unknown_forms": [],
+    "unmapped_labels": 0
+  },
+  "real_layout_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 20692.64,
+    "capital_transactions": 4,
+    "dollar_amounts_captured": 32,
+    "dollar_total_captured": 2489888.12,
+    "federal_withholding": 3337.36,
+    "forms": [
+      "1099-B",
+      "1099-DIV",
+      "1099-INT",
+      "1099-R",
+      "1099-S",
+      "5498"
+    ],
+    "records": 11,
+    "records_flagged": 6,
+    "stray_dollar_amounts": 0,
+    "unknown_forms": [],
+    "unmapped_labels": 0
+  },
+  "return_match: synthetic pair": {
+    "high": 4,
+    "problems": 8,
+    "short_total_high": 8440.0,
+    "statuses": {
+      "business_and_other_combined": "Covered by the rows above",
+      "cancellation_of_debt": "Match",
+      "capital_activity": "Present",
+      "capital_gain_distributions": "Present",
+      "early_withdrawal_penalty": "Match",
+      "fed_withholding": "OVER: return claims more",
+      "gambling": "Match",
+      "misc_other_income": "Return higher (usually fine)",
+      "mortgage_interest": "Match",
+      "nonemployee_comp": "SHORT: IRS has more",
+      "ordinary_dividends": "Match",
+      "other_income_combined": "No activity",
+      "payment_card": "Return higher (usually fine)",
+      "qualified_dividends": "OVER: return claims more",
+      "rents_royalties": "No activity",
+      "retirement_gross": "Match",
+      "retirement_taxable": "SHORT: IRS has more",
+      "social_security": "Match",
+      "state_refund": "SHORT: IRS has more",
+      "student_loan_interest": "OVER: return claims more",
+      "tax_exempt_interest": "Match",
+      "taxable_interest": "SHORT: IRS has more",
+      "unemployment": "SHORT: IRS has more",
+      "wages": "Match"
+    },
+    "warnings": 0
+  },
+  "stress_wi_transcript.txt": {
+    "approximate_matches": 3,
+    "capital_proceeds": 3300.0,
+    "capital_transactions": 3,
+    "dollar_amounts_captured": 25,
+    "dollar_total_captured": 21380.0,
+    "federal_withholding": 740.0,
+    "forms": [
+      "1098-C",
+      "1099-B",
+      "1099-DIV",
+      "1099-INT",
+      "1099-MISC",
+      "1099-R",
+      "1099-ZZ",
+      "3922"
+    ],
+    "records": 10,
+    "records_flagged": 5,
+    "stray_dollar_amounts": 3,
+    "unknown_forms": [
+      "1099-ZZ"
+    ],
+    "unmapped_labels": 3
+  },
+  "synthetic_wi_transcript.txt": {
+    "approximate_matches": 0,
+    "capital_proceeds": 65550.0,
+    "capital_transactions": 4,
+    "dollar_amounts_captured": 49,
+    "dollar_total_captured": 998041.0,
+    "federal_withholding": 11156.0,
+    "forms": [
+      "1098",
+      "1099-B",
+      "1099-DIV",
+      "1099-G",
+      "1099-INT",
+      "1099-NEC",
+      "1099-R",
+      "5498",
+      "W-2"
+    ],
+    "records": 12,
+    "records_flagged": 4,
+    "stray_dollar_amounts": 0,
+    "unknown_forms": [],
+    "unmapped_labels": 0
+  }
+}

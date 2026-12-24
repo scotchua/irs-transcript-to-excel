@@ -1,0 +1,63 @@
+This Product Contains Sensitive Taxpayer Data
+Tax Return Transcript
+Request Date: 07-20-2026
+Response Date: 07-20-2026
+Tracking Number: 100000000001
+SSN Provided: XXX-XX-0000
+Tax Period Ending: Dec. 31, 2024
+The following items reflect the amount as shown on the return (PR), and the amount as adjusted (PC), if applicable. They do not show subsequent activity on the account.
+SSN: XXX-XX-0000
+SPOUSE SSN:
+NAME(S) SHOWN ON RETURN: SAMP TAXP
+ADDRESS: 100 EXAMPLE ST
+FILING STATUS: Single
+FORM NUMBER: 1040
+CYCLE POSTED: 20251605
+RECEIVED DATE: Apr.15, 2025
+REMITTANCE: $0.00
+PTIN: XXXXX0000
+PREPARER EIN: XX-XXX0000
+Income
+WAGES, SALARIES, TIPS, ETC:..........................................$85,000.00
+TAXABLE INTEREST INCOME: SCH B:.......................................$1,000.00
+TAX-EXEMPT INTEREST:.......................................................$0.00
+ORDINARY DIVIDEND INCOME: SCH B:......................................$3,410.00
+QUALIFIED DIVIDENDS:......................................................$3,100.00
+REFUNDS OF STATE/LOCAL TAXES:..............................................$0.00
+ALIMONY RECEIVED:..........................................................$0.00
+BUSINESS INCOME OR LOSS (Schedule C):................................$14,500.00
+BUSINESS INCOME OR LOSS: SCH C PER COMPUTER:.........................$14,500.00
+CAPITAL GAIN OR LOSS: (Schedule D):..................................$16,450.00
+CAPITAL GAINS OR LOSS: SCH D PER COMPUTER:...........................$16,450.00
+OTHER GAINS OR LOSSES (Form 4797):.........................................$0.00
+TOTAL IRA DISTRIBUTIONS:..............................................$18,000.00
+TAXABLE IRA DISTRIBUTIONS:...............................................$0.00
+TOTAL PENSIONS AND ANNUITIES:..............................................$0.00
+TAXABLE PENSION/ANNUITY AMOUNT:............................................$0.00
+RENT/ROYALTY/PARTNERSHIP/ESTATE (Schedule E):..............................$0.00
+FARM INCOME OR LOSS (Schedule F):..........................................$0.00
+UNEMPLOYMENT COMPENSATION:.................................................$0.00
+TOTAL SOCIAL SECURITY BENEFITS:............................................$0.00
+TAXABLE SOCIAL SECURITY BENEFITS:..........................................$0.00
+OTHER INCOME:..............................................................$0.00
+TOTAL INCOME:........................................................$138,360.00
+TOTAL INCOME PER COMPUTER:...........................................$138,360.00
+Adjustments to Income
+EARLY WITHDRAWAL OF SAVINGS PENALTY:.......................................$0.00
+STUDENT LOAN INTEREST DEDUCTION:.........................................$600.00
+ADJUSTED GROSS INCOME:...............................................$136,736.00
+Payments
+FEDERAL INCOME TAX WITHHELD:..........................................$12,000.00
+ESTIMATED TAX PAYMENTS:....................................................$0.00
+Schedule A--Itemized Deductions
+MORTGAGE INTEREST (FINANCIAL):........................................$14,780.00
+REAL ESTATE TAXES:.....................................................$3,940.00
+TOTAL ITEMIZED DEDUCTIONS:............................................$28,720.00
+Schedule C--Profit or Loss From Business (Occurrence #: 1)
+SOCIAL SECURITY NUMBER: XXX-XX-0000
+DESCRIPTION OF BUSINESS/PROFESSION: CONSULTING
+GROSS RECEIPTS OR SALES:..............................................$20,000.00
+RETURNS AND ALLOWANCES:....................................................$0.00
+OTHER INCOME:..............................................................$0.00
+TOTAL EXPENSES:........................................................$5,500.00
+This Product Contains Sensitive Taxpayer Data

@@ -1,0 +1,20 @@
+# Client data never goes in this repository.
+*.pdf
+*.xlsx
+*.xls
+*.xlsm
+*.docx
+*.doc
+*.csv
+exception-report*.txt
+Exceptions/
+
+# Made by running the tool.
+.runtime/
+.shortcut-path
+Previous version/
+__pycache__/
+*.pyc
+.DS_Store
+reference/batch.yaml
+reference/report-folder.txt

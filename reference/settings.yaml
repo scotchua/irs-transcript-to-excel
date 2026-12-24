@@ -1,0 +1,16 @@
+# Settings for this copy of the tool. Edit with any text editor.
+
+# Who exception reports and "report this" messages point people to.
+maintainer: whoever maintains this tool
+
+# Workbook accent colors (hex, no #).
+accent_color: 1F3A5F
+accent_light: E8EEF4
+
+# Add per-broker sheets laid out for UltraTax CS's spreadsheet import
+# (Income > B&D screen, detail statement). Set to true if you use UltraTax CS.
+ultratax_import_sheets: false
+
+# Return Match: differences at or below this many dollars count as a match.
+# A setting to absorb whole-dollar rounding, not an IRS figure.
+reconciliation_tolerance: 10.00

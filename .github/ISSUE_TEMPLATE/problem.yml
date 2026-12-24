@@ -1,0 +1,26 @@
+name: Report a problem or suggest something
+description: Something went wrong, a line was not recognized, or you have an idea.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post transcripts, workbooks, screenshots, or anything about a client.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+      placeholder: "Example: the benefits line on Form SSA-1099 was not recognized."
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Exception report
+      description: Drag the exception-report file here if you have one. It is in your Exceptions folder. Look it over first.
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you submit
+      options:
+        - label: I included no transcript, workbook, screenshot, or client details (names, numbers, addresses, amounts).
+          required: true

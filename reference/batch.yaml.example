@@ -1,0 +1,17 @@
+# Batch run settings. Copy this file to batch.yaml in this same folder and fill in
+# both folders. Full paths only, inside single quotes.
+#
+# On a server, use the network path (\\server\share\...) rather than a mapped drive
+# letter such as T:\, because the nightly scheduled task cannot see mapped drives.
+#
+# The inbox holds one folder per client. Put each client's Wage and Income
+# transcript in that folder, plus the Tax Return Transcript for the same year if
+# you have it, plus the spouse's Wage and Income transcript for a joint return.
+# Files sitting loose in the inbox (not in a client folder) are skipped.
+# Folders whose names start with _ or . are ignored (use _archive for old clients).
+#
+# The outbox gets Roll-up.xlsx and one folder per client. It holds client tax
+# information: keep it on the firm server, with the same access as client files.
+
+inbox: '\\server\share\Transcripts\Inbox'
+outbox: '\\server\share\Transcripts\Outbox'

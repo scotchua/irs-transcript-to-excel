@@ -1,0 +1,74 @@
+# Labels on the IRS Tax Return Transcript (and the return section of a Record of
+# Account), mapped to the keys the Return Match uses.
+#
+# Sources for the label text: public sample transcripts for tax years 2017 and 2018
+# (legacy all-capitals layout) and a 2019 practitioner guide that compares the
+# 2018 Form 1040 with the transcript. Matching ignores case, spacing, and
+# punctuation, so mixed-case wording from the newer TDS layout matches too.
+# Wording for newer years that differs in words, not just case, will show up as
+# "Not found on return transcript" and in the exception report. Add it here.
+#
+# Only taxpayer-entered figures are mapped. Lines ending "PER COMPUTER" or
+# "VERIFIED" are the IRS's own recomputation and are kept on the Return
+# Transcript sheet for reference, never compared.
+
+header:
+  tax_period_end: ["Tax Period Ending"]
+  filing_status: ["FILING STATUS"]
+  form_number: ["FORM NUMBER"]
+  ssn: ["SSN"]
+  spouse_ssn: ["SPOUSE SSN"]
+  received_date: ["RECEIVED DATE"]
+
+# Main section (Form 1040 and Schedules 1, 2, 3 lines).
+main:
+  wages: ["WAGES, SALARIES, TIPS, ETC", "WAGES, SALARIES, TIPS", "TOTAL WAGES"]
+  taxable_interest: ["TAXABLE INTEREST INCOME: SCH B", "TAXABLE INTEREST INCOME"]
+  tax_exempt_interest: ["TAX-EXEMPT INTEREST"]
+  ordinary_dividends: ["ORDINARY DIVIDEND INCOME: SCH B", "ORDINARY DIVIDEND INCOME"]
+  qualified_dividends: ["QUALIFIED DIVIDENDS"]
+  state_refunds: ["REFUNDS OF STATE/LOCAL TAXES"]
+  business_income: ["BUSINESS INCOME OR LOSS (Schedule C)", "BUSINESS INCOME OR LOSS"]
+  capital_gain: ["CAPITAL GAIN OR LOSS: (Schedule D)", "CAPITAL GAIN OR LOSS"]
+  other_gains: ["OTHER GAINS OR LOSSES (Form 4797)", "OTHER GAINS OR LOSSES"]
+  ira_total: ["TOTAL IRA DISTRIBUTIONS"]
+  ira_taxable: ["TAXABLE IRA DISTRIBUTIONS"]
+  pension_total: ["TOTAL PENSIONS AND ANNUITIES"]
+  pension_taxable: ["TAXABLE PENSION/ANNUITY AMOUNT"]
+  ira_pension_combined: ["IRAs, PENSIONS AND ANNUITIES"]
+  ira_pension_combined_taxable: ["TAXABLE IRAs, PENSIONS AND ANNUITIES"]
+  schedule_e: ["RENT/ROYALTY/PARTNERSHIP/ESTATE (Schedule E)"]
+  farm_income: ["FARM INCOME OR LOSS (Schedule F)", "FARM INCOME OR LOSS"]
+  unemployment: ["UNEMPLOYMENT COMPENSATION"]
+  social_security_total: ["TOTAL SOCIAL SECURITY BENEFITS", "SOCIAL SECURITY BENEFITS"]
+  social_security_taxable: ["TAXABLE SOCIAL SECURITY BENEFITS"]
+  other_income: ["OTHER INCOME"]
+  total_income: ["TOTAL INCOME"]
+  agi: ["ADJUSTED GROSS INCOME"]
+  early_withdrawal_penalty: ["EARLY WITHDRAWAL OF SAVINGS PENALTY"]
+  student_loan_interest: ["STUDENT LOAN INTEREST DEDUCTION"]
+  hsa_deduction: ["HEALTH SAVINGS ACCT DEDUCTION"]
+  fed_withheld: ["FEDERAL INCOME TAX WITHHELD"]
+  estimated_payments: ["ESTIMATED TAX PAYMENTS"]
+  total_tax: ["TOTAL TAX LIABILITY TP FIGURES"]
+  amount_owed: ["AMOUNT YOU OWE"]
+
+# Section headers look like "Schedule C--Profit or Loss From Business (Occurrence #: 1)".
+# Repeated sections (several Schedule Cs) are summed.
+schedule_a:
+  mortgage_interest_financial: ["MORTGAGE INTEREST (FINANCIAL)"]
+  real_estate_taxes: ["REAL ESTATE TAXES"]
+  deductible_points: ["DEDUCTIBLE POINTS"]
+  mortgage_insurance_premiums: ["QUALIFIED MORTGAGE INSURANCE PREMIUMS"]
+  total_itemized: ["TOTAL ITEMIZED DEDUCTIONS"]
+
+schedule_c:
+  sch_c_gross_receipts: ["GROSS RECEIPTS OR SALES"]
+  sch_c_other_income: ["OTHER INCOME"]
+
+schedule_e:
+  sch_e_total_rents: ["TOTAL RENTS RECEIVED"]
+  sch_e_total_royalties: ["TOTAL ROYALTIES RECEIVED"]
+
+schedule_f:
+  sch_f_gross_income: ["GROSS INCOME"]

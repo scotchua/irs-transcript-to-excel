@@ -1,0 +1,77 @@
+This Product Contains Sensitive Taxpayer Data
+Wage and Income Transcript
+Request Date: 09-30-2026
+Response Date: 09-30-2026
+Tracking Number: 100000000000
+TIN Provided:
+Tax Period Requested: 12-31-2025
+Form 1099-DA Digital Asset Proceeds From Broker Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000009
+SAMPLE DIGITAL EXCHANGE LLC
+900 LEDGER WAY
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+100 EXAMPLE ST
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 03-14-2025
+Description: SAMPLE COIN
+Proceeds: $4,200.00
+Cost or Basis: $3,100.00
+Date acquired: 00-00-0000
+Type of gain or loss: Short-term
+Applicable Check Box on Form 8949: Short term digital asset transaction for which the
+cost or other basis is being reported to the IRS
+Form 1099-DA Digital Asset Proceeds From Broker Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000009
+SAMPLE DIGITAL EXCHANGE LLC
+900 LEDGER WAY
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+100 EXAMPLE ST
+ANYTOWN, WA 99999
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 08-02-2025
+Description: SAMPLE TOKEN
+Proceeds: $9,800.00
+Cost or Basis:
+Date acquired: 00-00-0000
+Type of gain or loss: Long-term
+Applicable Check Box on Form 8949: Long term digital asset transaction for which the
+cost or other basis is not being reported to the IRS
+Form 1099-B Proceeds from Broker and Barter Exchange Transactions
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000002
+SAMPLE BROKERAGE
+300 SAMPLE PLAZA
+SAMPLE CITY, ST 99999
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+Submission Type: Original document
+Account Number: ACCT-REDACTED
+Date Sold or Disposed: 05-01-2025
+Proceeds: $1,500.00
+Cost or Basis: $1,000.00
+Description: SAMPLE ETF
+Date acquired: 00-00-0000
+Type of gain or loss: Short-term
+Applicable Check Box on Form 8949: Short term transaction for which the cost or other
+basis is being reported to the IRS
+Form 1099-ZZ Hypothetical Unmapped Return
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000010
+SAMPLE AGENCY
+Recipient:
+Recipient's Identification Number:
+SAMPLE TAXPAYER
+Mystery Amount: $777.00
+This Product Contains Sensitive Taxpayer Data

@@ -1,0 +1,79 @@
+This Product Contains Sensitive Taxpayer Data
+Wage and Income Transcript
+Request Date: 10-12-2026
+Response Date: 10-12-2026
+Tracking Number: 100000000000
+TIN Provided: XXX-XX-0000
+Tax Period Requested: 12-31-2025
+Form W-2 Wage and Tax Statement
+Employer:
+Employer Identification Number (EIN): 00-0000021
+SAMPLE EMPLOYER LLC
+W2 Submission Type: Original document
+W2 WHC SSN Validation Code: Correct SSN
+Wages, Tips and Other Compensation: $90,000.00
+Federal Income Tax Withheld: $11,000.00
+Code "AA" Designated Roth Contributions under a Section 401(k) Plan: $6,000.00
+Code "S" Employer's Contribution to Simple Account: $1,500.00
+Code "W" Employer Contributions to Your Health Savings Account: $1,000.00
+Form 5498 Individual Retirement Arrangement Contribution Information
+Trustee:
+Trustee's Federal Identification Number (FIN): 00-0000022
+SAMPLE TRUST CO
+Fair Market Value of Account: $50,000.00
+Required Minimum Distribution (RMD) for Subsequent Year: RMD box not checked
+Schedule K-1 1065: Partner's Share of Income, Deductions, Credits, etc.
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000023
+SAMPLE PARTNERSHIP LP
+Beginning Tax Period: 01-01-2025
+Ending Tax Period: 12-31-2025
+Partner Share of Capital Beginning: 10.000000%
+Partner Share of Capital Ending: 10.000000%
+Schedule K-3: Box not checked
+Ordinary Business Income (loss): $4,200.00
+Interest: $35.00
+Nonrecourse Ending: $12,000.00
+Recourse Ending: $0.00
+Real Estate: $1,800.00
+Credits Code 1:
+Other Information Code A-ZZ or blank: Z
+Schedule K-1 1065: Partner's Share of Income, Deductions, Credits, etc.
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000024
+SECOND SAMPLE PARTNERSHIP
+Beginning Tax Period: 01-01-2025
+Ending Tax Period: 12-31-2025
+Ordinary Business Income (loss): ($900.00)
+Form 1120-S U.S. Income Tax Return for an S Corporation
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000025
+SAMPLE S CORP INC
+Schedule K-1 1120-S: Shareholder's Share of Income, Deductions, Credits, etc.
+Beginning Tax Period: 01-01-2025
+Ending Tax Period: 12-31-2025
+Percentage of Stock: 25.000000%
+TIN of Entity Responsible for Reporting: 00-0000026
+Name of Entity Responsible for Reporting: SAMPLE HOLDING LLC
+Type of Entity: Partnership
+Ordinary Business Income (loss): $7,500.00
+Credits Code 1: P
+Credits Code 2:
+Form 1098 Mortgage Interest Statement
+Lender:
+Payer's Federal Identification Number (FIN): 00-0000027
+SAMPLE MORTGAGE CO
+Mortgage Interest Received from Payer/Borrower: $14,000.00
+Outstanding Mortgage Principle: $380,000.00
+Mortgage Acquisition Date: 05-01-2022
+Number of Mortgaged Properties: 1
+Property Address Verification: Same as payer/borrower address
+Other Information from Recipient:
+Form 1099-DIV
+Payer:
+Payer's Federal Identification Number (FIN): 00-0000028
+SAMPLE FUND CO
+Ordinary Dividend: $1,200.00
+Qualified Dividends: $800.00
+Capital Gains: $250.00
+This Product Contains Sensitive Taxpayer Data
